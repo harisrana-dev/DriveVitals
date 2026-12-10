@@ -130,9 +130,7 @@ async def lifespan(
     global alerts_worker_task
 
     # --------------------------------------------------------------
-    # Provision the first administrator when bootstrapping a fresh
-    # deployment. Idempotent (no-op once any user exists) and
-    # conservative: it never promotes or alters existing users.
+    # Provision the first platform administrator from deployment configuration.
     # --------------------------------------------------------------
 
     try:
@@ -142,6 +140,8 @@ async def lifespan(
             print(
                 f"Bootstrap admin created: {result.email}"
             )
+        elif result.reason == "bootstrap_email_in_use":
+            print("Set BOOTSTRAP_ADMIN_EMAIL to a dedicated address to provision a super admin.")
     except AdminBootstrapConfigError as exc:
         print(
             "Admin bootstrap configuration error: "

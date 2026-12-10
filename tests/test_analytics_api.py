@@ -110,6 +110,9 @@ async def _seed_data(eng):
 async def client_and_seed():
     """Per-test fixture: creates engine, seeds data, overrides app dependency, yields client."""
     from backend.api.main import app
+    from backend.api.v1.dependencies import get_current_user
+    from backend.db.models.company import LEGACY_COMPANY_ID
+    from backend.db.models.user import User
     from backend.db.session import get_session
 
     eng = await _create_test_engine()
@@ -125,7 +128,11 @@ async def client_and_seed():
         async with session_factory() as session:
             yield session
 
+    async def _viewer():
+        return User(role="viewer", company_id=LEGACY_COMPANY_ID)
+
     app.router.lifespan_context = _noop_lifespan
+    app.dependency_overrides[get_current_user] = _viewer
     app.dependency_overrides[get_session] = _override_session
 
     transport = ASGITransport(app=app)

@@ -80,7 +80,8 @@ class TestBootstrapAdmin:
             assert len(users) == 1
             user = users[0]
             assert user.email == "admin@example.com"
-            assert user.role == "admin"
+            assert user.role == "super_admin"
+            assert user.company_id is None
             assert user.is_active is True
             assert user.full_name == "Bootstrap Admin"
             assert user.password_hash.startswith("scrypt")
@@ -109,14 +110,14 @@ class TestBootstrapAdmin:
 
             second = await bootstrap_admin(session)
             assert second.created is False
-            assert second.reason == "users_exist"
+            assert second.reason == "super_admin_exists"
 
             users = (
                 (await session.execute(select(User))).scalars().all()
             )
             assert len(users) == 1
 
-    async def test_noop_when_users_exist(
+    async def test_creates_platform_admin_without_promoting_existing_users(
         self, bootstrap_env
     ) -> None:
         await _reset_database()
@@ -138,14 +139,13 @@ class TestBootstrapAdmin:
             await session.commit()
 
             result = await bootstrap_admin(session)
-            assert result.created is False
-            assert result.reason == "users_exist"
+            assert result.created is True
 
-            users = (
-                (await session.execute(select(User))).scalars().all()
-            )
-            assert len(users) == 1
-            assert users[0].role == "viewer"
+            users = (await session.execute(select(User))).scalars().all()
+            assert {user.email: user.role for user in users} == {
+                "existing@example.com": "viewer",
+                "admin@example.com": "super_admin",
+            }
 
     async def test_not_configured(
         self, monkeypatch: pytest.MonkeyPatch

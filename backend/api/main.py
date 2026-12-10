@@ -3,11 +3,6 @@ import os
 
 from contextlib import asynccontextmanager
 
-from datetime import (
-    datetime,
-    timezone,
-)
-
 from fastapi import (
     FastAPI,
 )
@@ -42,17 +37,14 @@ from backend.api.v1 import (
     api_router,
 )
 
-from backend.api.websocket.snapshot_publisher import (
-    DashboardSnapshotPublisher,
+from backend.api.live_fleets import (
+    CompanyFleetSupervisor,
+    connect_live_publishers,
 )
 
 from backend.api.simulation_state import (
     init_simulation_controller,
     simulation_controller,
-)
-
-from backend.api.websocket.trip_publisher import (
-    TripSnapshotPublisher,
 )
 
 from backend.api.v1.services.admin_bootstrap import (
@@ -76,16 +68,12 @@ from backend.db.persistence_service import (
     PersistenceService,
 )
 
+from backend.db.models.company import (
+    LEGACY_COMPANY_ID,
+)
+
 from backend.db.session import (
     async_session_factory,
-)
-
-from backend.trips.store.trip_store import (
-    TripStore,
-)
-
-from backend.trips.services.trip_builder import (
-    TripBuilder,
 )
 
 persistence_service = PersistenceService()
@@ -97,21 +85,6 @@ runtime = (
 )
 
 simulation_controller = init_simulation_controller(runtime)
-
-snapshot_publisher = DashboardSnapshotPublisher(
-    queue=snapshot_queue,
-    builder=runtime.dashboard_builder,
-)
-
-trip_store = TripStore()
-
-trip_builder = TripBuilder()
-
-trip_publisher = TripSnapshotPublisher(
-    queue=trips_queue,
-    builder=trip_builder,
-    store=trip_store,
-)
 
 snapshot_worker_task: asyncio.Task | None = None
 
@@ -150,75 +123,12 @@ async def lifespan(
         raise
 
     # --------------------------------------------------------------
-    # Wire persistence alert events to the alerts WebSocket queue
+    # Publish the legacy fleet's live output to its WebSocket clients
     # --------------------------------------------------------------
 
-    persistence_service.set_alert_event_callback(
-        alerts_queue.put_nowait
-    )
-
-    # --------------------------------------------------------------
-    # Connect analytics snapshot stream to dashboard queue
-    # --------------------------------------------------------------
-
-    runtime.snapshot_stream.subscribe(
-        snapshot_publisher
-    )
-
-    # --------------------------------------------------------------
-    # Register trip flush callback
-    # --------------------------------------------------------------
-
-    def _dashboard_trip_completed(
-        summary,
-        context,
-        runtime_state,
-        all_events,
-    ) -> None:
-        """
-        Runtime synchronization: re-label the completed vehicle as
-        TRIP COMPLETED in the dashboard snapshot stream so the
-        frontend can render the ACTIVE -> TRIP COMPLETED -> OFFLINE
-        lifecycle. No analytics are computed here.
-        """
-
-        snapshot = runtime.dashboard_builder.mark_trip_completed(
-            vehicle_id=summary.vehicle_id,
-            completed_at=datetime.now(timezone.utc),
-        )
-
-        if snapshot is not None:
-            snapshot_queue.put_nowait(snapshot)
-
-    def _trip_flush(
-        summary,
-        context,
-        runtime_state,
-        all_events,
-        trip,
-    ) -> None:
-        trip_publisher.publish(
-            summary, context, runtime_state, all_events, trip
-        )
-        _dashboard_trip_completed(
-            summary, context, runtime_state, all_events
-        )
-
-    def _trip_update(
-        snapshots,
-        now,
-    ) -> None:
-        trip_publisher.publish_active(
-            snapshots,
-            timestamp=now,
-        )
-
-    runtime.set_trip_flush_callback(
-        _trip_flush
-    )
-
-    runtime.set_trip_update_callback(
-        _trip_update
+    snapshot_publisher = connect_live_publishers(
+        runtime,
+        LEGACY_COMPANY_ID,
     )
 
     # --------------------------------------------------------------
@@ -264,9 +174,25 @@ async def lifespan(
 
     await simulation_controller.start_default()
 
+    # --------------------------------------------------------------
+    # Simulate every other company's fleet.
+    # --------------------------------------------------------------
+
+    company_fleets = CompanyFleetSupervisor()
+    company_fleets_task = asyncio.create_task(
+        company_fleets.run()
+    )
+
     print("DriveVitals runtime started")
 
     yield
+
+    company_fleets_task.cancel()
+    try:
+        await company_fleets_task
+    except asyncio.CancelledError:
+        pass
+    await company_fleets.shutdown()
 
     # --------------------------------------------------------------
     # Stop DriveVitals runtime

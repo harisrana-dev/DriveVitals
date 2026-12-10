@@ -12,11 +12,13 @@ class UserRead(BaseModel):
     email: str
     full_name: str
     role: str
+    company_id: str | None = None
+    vehicle_id: str | None = None
 
 
 class SignupRequest(BaseModel):
-    email: str
-    password: str = Field(min_length=8)
+    email: str = Field(max_length=255)
+    password: str = Field(min_length=8, max_length=256)
     full_name: str = Field(min_length=1, max_length=120)
 
     @field_validator("email")

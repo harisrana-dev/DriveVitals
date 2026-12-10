@@ -2,10 +2,11 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 
 from backend.api.v1.dependencies import (
     get_vehicle_service,
+    require_role,
     validate_pagination,
 )
 from backend.api.v1.schemas.common import PaginatedResponse, Response
-from backend.api.v1.schemas.vehicle import VehicleRead
+from backend.api.v1.schemas.vehicle import FleetVehicleCreate, VehicleRead
 from backend.api.v1.services.vehicle_service import VehicleService
 
 router = APIRouter(prefix="/vehicles")
@@ -75,3 +76,17 @@ async def get_vehicle(
         )
 
     return Response[VehicleRead](data=VehicleRead.model_validate(vehicle))
+
+
+@router.post(
+    "",
+    response_model=Response[VehicleRead],
+    status_code=201,
+    dependencies=[Depends(require_role("admin", "sub_admin"))],
+    tags=["Vehicles"],
+)
+async def register_vehicle(
+    payload: FleetVehicleCreate,
+    service: VehicleService = Depends(get_vehicle_service),
+) -> Response[VehicleRead]:
+    return Response(data=VehicleRead.model_validate(await service.register(payload)))

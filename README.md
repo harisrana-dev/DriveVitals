@@ -275,7 +275,7 @@ DriveVitals is a feature-frozen engineering project in its current scope. The fo
 
 - **Telemetry is simulated** — no physical OBD-II/CAN hardware integration. The simulator produces OBD-II-shaped data specifically so a real source could replace it later.
 - **Analytics are rule-based** — every score and flag is deterministic and threshold-driven. No machine learning is implemented.
-- **No authentication** — the login/signup pages are static UI with no backend auth router, session handling, or user model.
+- Fleet APIs require an authenticated company account. Super admins provision companies and control account access from the platform dashboard.
 - **No cloud deployment** — the application runs locally. Docker provisions PostgreSQL only; containerized app deployment is not implemented.
 - **No message broker, cache, or task queue** — no Redis, Kafka, Celery, or similar infrastructure.
 - **Frontend-backend REST integration is partial** — the dashboard vehicle grid consumes live WebSocket data, but some REST-backed views still use mock data as a fallback.
@@ -332,9 +332,11 @@ cp .env.example .env          # Windows: copy .env.example .env
 ```
 
 Then edit `.env` and set a **development** `POSTGRES_PASSWORD`. The
-optional `BOOTSTRAP_ADMIN_EMAIL` / `BOOTSTRAP_ADMIN_PASSWORD` /
-`BOOTSTRAP_ADMIN_NAME` triple provisions the first administrator (email/
-password) on a fresh database so you can log in to the application.
+optional `BOOTSTRAP_ADMIN_EMAIL`, `BOOTSTRAP_ADMIN_PASSWORD` and
+`BOOTSTRAP_ADMIN_NAME` provision the first super admin. Use a dedicated
+email address, including when upgrading an existing deployment. Sign in
+through the frontend to open **Platform administration**. See
+[account roles and deployment details](backend/README.md#company-access).
 
 ### Start everything
 

@@ -1,25 +1,15 @@
-"""First-administrator bootstrap for an empty deployment.
-
-Environment-based provisioning:
-
-    BOOTSTRAP_ADMIN_EMAIL
-    BOOTSTRAP_ADMIN_PASSWORD
-    BOOTSTRAP_ADMIN_NAME
-
-Behaves exactly once: when a fresh database has no users AND all three
-bootstrap variables are configured, the first user is created as an
-``admin``. Existing users are never promoted or altered, and partial
-configuration fails loudly instead of guessing.
-
-Secrets (password, password hash, tokens) are never logged.
-"""
+"""Provision the first platform administrator from deployment configuration."""
 
 import os
 from dataclasses import dataclass
 
+from pydantic import ValidationError
+from sqlalchemy import select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from backend.api.security import ScryptPasswordHasher
+from backend.api.v1.schemas.auth import SignupRequest
+from backend.db.models.user import User
 from backend.db.repositories import UserRepository
 
 BOOTSTRAP_EMAIL_ENV = "BOOTSTRAP_ADMIN_EMAIL"
@@ -92,18 +82,26 @@ async def bootstrap_admin(session: AsyncSession) -> AdminBootstrapResult:
             reason="not_configured",
         )
 
+    await session.execute(text("SELECT pg_advisory_xact_lock(962471220)"))
     repository = UserRepository(session)
-    if await repository.count_all() > 0:
+    if await session.scalar(select(User.user_id).where(User.role == "super_admin").limit(1)):
         return AdminBootstrapResult(
             created=False,
-            reason="users_exist",
+            reason="super_admin_exists",
         )
+
+    if await repository.find_by_email(config.email) is not None:
+        return AdminBootstrapResult(created=False, reason="bootstrap_email_in_use")
+    try:
+        SignupRequest(email=config.email, password=config.password, full_name=config.full_name)
+    except ValidationError:
+        raise AdminBootstrapConfigError("Invalid bootstrap email, password, or full name.") from None
 
     user = await repository.create(
         email=config.email,
         password_hash=_hasher.hash(config.password),
         full_name=config.full_name,
-        role="admin",
+        role="super_admin",
     )
     await session.commit()
 

@@ -32,7 +32,7 @@ router = APIRouter()
 
 
 snapshot_queue: asyncio.Queue[
-    DashboardSnapshot
+    tuple[str, DashboardSnapshot]
 ] = asyncio.Queue()
 
 
@@ -68,7 +68,7 @@ async def snapshot_worker() -> None:
 
     while True:
 
-        dashboard_snapshot = await (
+        company_id, dashboard_snapshot = await (
             snapshot_queue.get()
         )
 
@@ -82,7 +82,8 @@ async def snapshot_worker() -> None:
             }
 
             await websocket_manager.broadcast(
-                payload
+                payload,
+                company_id,
             )
 
         finally:
@@ -116,7 +117,8 @@ async def dashboard_websocket(
 
     await (
         websocket_manager.connect(
-            websocket
+            websocket,
+            user.company_id,
         )
     )
 

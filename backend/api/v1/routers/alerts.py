@@ -12,6 +12,7 @@ from backend.api.v1.dependencies import (
 from backend.api.v1.schemas.alert import AlertRead
 from backend.api.v1.schemas.common import PaginatedResponse
 from backend.api.v1.services.alert_service import AlertService
+from backend.db.models.company import LEGACY_COMPANY_ID
 from backend.db.models.user import User
 
 router = APIRouter(prefix="/alerts")
@@ -249,7 +250,8 @@ async def acknowledge_alert(
     alert = await service.acknowledge(alert_id)
     if alert is None:
         raise HTTPException(status_code=404, detail="Alert not found")
-    publish_alert_row("alert_acknowledged", alert)
+    if current_user.company_id == LEGACY_COMPANY_ID:
+        publish_alert_row("alert_acknowledged", alert)
     return AlertRead.model_validate(alert)
 
 
@@ -271,5 +273,6 @@ async def resolve_alert(
     alert = await service.resolve(alert_id)
     if alert is None:
         raise HTTPException(status_code=404, detail="Alert not found")
-    publish_alert_row("alert_resolved", alert)
+    if current_user.company_id == LEGACY_COMPANY_ID:
+        publish_alert_row("alert_resolved", alert)
     return AlertRead.model_validate(alert)

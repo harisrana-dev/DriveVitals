@@ -7,7 +7,7 @@ from fastapi import APIRouter, Depends, Query
 from sqlalchemy import case, cast, func, Date, String, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from backend.api.v1.dependencies import get_session
+from backend.api.v1.dependencies import get_fleet_session
 from backend.api.v1.schemas.analytics import (
     DailyTrendPoint,
     DriverRankingResponse,
@@ -103,7 +103,7 @@ async def get_summary(
     custom_end: str | None = Query(default=None),
     vehicle_id: str | None = Query(default=None),
     driver_id: str | None = Query(default=None),
-    session: AsyncSession = Depends(get_session),
+    session: AsyncSession = Depends(get_fleet_session),
 ) -> SummaryResponse:
     start, end = _parse_range(range_key, custom_start, custom_end)
     prev_start, prev_end = _previous_period(start, end)
@@ -280,7 +280,7 @@ async def get_fleet_trend(
     custom_end: str | None = Query(default=None),
     vehicle_id: str | None = Query(default=None),
     driver_id: str | None = Query(default=None),
-    session: AsyncSession = Depends(get_session),
+    session: AsyncSession = Depends(get_fleet_session),
 ) -> FleetTrendResponse:
     start, end = _parse_range(range_key, custom_start, custom_end)
 
@@ -414,7 +414,7 @@ async def get_driver_ranking(
     custom_end: str | None = Query(default=None),
     vehicle_id: str | None = Query(default=None),
     driver_id: str | None = Query(default=None),
-    session: AsyncSession = Depends(get_session),
+    session: AsyncSession = Depends(get_fleet_session),
 ) -> DriverRankingResponse:
     start, end = _parse_range(range_key, custom_start, custom_end)
 
@@ -512,7 +512,7 @@ async def get_driver_trend(
     range_key: str | None = Query(default=None, alias="range"),
     custom_start: str | None = Query(default=None),
     custom_end: str | None = Query(default=None),
-    session: AsyncSession = Depends(get_session),
+    session: AsyncSession = Depends(get_fleet_session),
 ) -> DriverTrendResponse:
     start, end = _parse_range(range_key, custom_start, custom_end)
 
@@ -578,7 +578,7 @@ async def get_driver_trend(
     tags=["Analytics"],
 )
 async def get_safety_distribution(
-    session: AsyncSession = Depends(get_session),
+    session: AsyncSession = Depends(get_fleet_session),
 ) -> SafetyDistributionResponse:
     rows = await session.execute(select(DriverStatistics.safety_score))
     scores = [float(r[0]) for r in rows if r[0] is not None]
@@ -625,7 +625,7 @@ async def get_vehicle_analytics(
     custom_start: str | None = Query(default=None),
     custom_end: str | None = Query(default=None),
     vehicle_id: str | None = Query(default=None),
-    session: AsyncSession = Depends(get_session),
+    session: AsyncSession = Depends(get_fleet_session),
 ) -> VehicleAnalyticsResponse:
     start, end = _parse_range(range_key, custom_start, custom_end)
 
@@ -730,7 +730,7 @@ async def get_trip_analytics(
     custom_end: str | None = Query(default=None),
     vehicle_id: str | None = Query(default=None),
     driver_id: str | None = Query(default=None),
-    session: AsyncSession = Depends(get_session),
+    session: AsyncSession = Depends(get_fleet_session),
 ) -> TripSummaryResponse:
     start, end = _parse_range(range_key, custom_start, custom_end)
 
@@ -832,7 +832,7 @@ async def get_event_breakdown(
     custom_end: str | None = Query(default=None),
     vehicle_id: str | None = Query(default=None),
     driver_id: str | None = Query(default=None),
-    session: AsyncSession = Depends(get_session),
+    session: AsyncSession = Depends(get_fleet_session),
 ) -> EventBreakdownResponse:
     start, end = _parse_range(range_key, custom_start, custom_end)
 
@@ -906,7 +906,7 @@ async def get_event_trend(
     custom_end: str | None = Query(default=None),
     vehicle_id: str | None = Query(default=None),
     driver_id: str | None = Query(default=None),
-    session: AsyncSession = Depends(get_session),
+    session: AsyncSession = Depends(get_fleet_session),
 ) -> EventTrendResponse:
     start, end = _parse_range(range_key, custom_start, custom_end)
 
@@ -976,7 +976,7 @@ async def get_insights(
     custom_end: str | None = Query(default=None),
     vehicle_id: str | None = Query(default=None),
     driver_id: str | None = Query(default=None),
-    session: AsyncSession = Depends(get_session),
+    session: AsyncSession = Depends(get_fleet_session),
 ) -> InsightsResponse:
     start, end = _parse_range(range_key, custom_start, custom_end)
     prev_start, prev_end = _previous_period(start, end)

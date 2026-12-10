@@ -141,7 +141,7 @@ function buildFleetMeta(mergedFleet) {
   return meta;
 }
 
-export function LiveDataProvider({ children }) {
+export function LiveDataProvider({ children, liveEnabled = true }) {
   const [dashboard, setDashboard] = useState(null);
   const [tripsSnapshot, setTripsSnapshot] = useState(null);
   const [restTrips, setRestTrips] = useState([]);
@@ -196,6 +196,7 @@ export function LiveDataProvider({ children }) {
   }, []);
 
   useEffect(() => {
+    if (!liveEnabled) return undefined;
     const unsubscribeDashboard = subscribeToChannel(
       "dashboard",
       {
@@ -262,7 +263,7 @@ export function LiveDataProvider({ children }) {
       unsubscribeTrips();
       unsubscribeAlerts();
     };
-  }, [updateLastUpdate, refreshDriverStatistics]);
+  }, [liveEnabled, updateLastUpdate, refreshDriverStatistics]);
 
   const hydrate = useCallback(async () => {
     const results = await Promise.allSettled([
@@ -313,6 +314,7 @@ export function LiveDataProvider({ children }) {
   }, [dashboardConnectionState, hydrate]);
 
   const waitForSettle = useCallback((timeoutMs = 5000) => {
+    if (!liveEnabled) return Promise.resolve();
     return new Promise((resolve) => {
       const started = Date.now();
       const tick = () => {
@@ -325,7 +327,7 @@ export function LiveDataProvider({ children }) {
       };
       tick();
     });
-  }, []);
+  }, [liveEnabled]);
 
   const sync = useCallback(async () => {
     if (syncingRef.current) return;

@@ -7,7 +7,7 @@ import { useUnacknowledgedAlertCount } from '../../hooks/useFleetData';
 import { useLiveData } from '../../context/useLiveData';
 import { useNow } from '../../hooks/useNow';
 import { deriveConnectionState } from '../../utils/dashboard';
-import { getInitials, getRoleLabel } from '../../utils/identity';
+import { getInitials, getRoleLabel, hasLegacyLiveAccess } from '../../utils/identity';
 import { useAuth } from '../../hooks/useAuth';
 
 const pageTitles = {
@@ -20,6 +20,7 @@ const pageTitles = {
   '/vehicle-health': 'Vehicle Health',
   '/maintenance': 'Maintenance',
   '/settings': 'Settings',
+  '/team': 'Team Access',
 };
 
 function formatTime(timestamp) {
@@ -33,6 +34,7 @@ export function TopBar({ onMenuClick }) {
   const alertCount = useUnacknowledgedAlertCount();
   const { connectionStatus: rawConnectionStatus, lastUpdate, syncing, sync } = useLiveData();
   const { user, logout, canAccessSettings } = useAuth();
+  const liveEnabled = hasLegacyLiveAccess(user);
   const now = useNow(5000);
   const connectionStatus = deriveConnectionState(rawConnectionStatus, lastUpdate, now);
   const [profileOpen, setProfileOpen] = useState(false);
@@ -97,7 +99,7 @@ export function TopBar({ onMenuClick }) {
       </div>
 
       <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-        <ConnectionBadge status={connectionStatus} />
+        {liveEnabled && <ConnectionBadge status={connectionStatus} />}
 
         <span
           style={{
@@ -105,7 +107,7 @@ export function TopBar({ onMenuClick }) {
             color: 'var(--color-text-muted)',
             whiteSpace: 'nowrap',
           }}
-          title="Time of the most recent telemetry update"
+          title="Time of the most recent data refresh"
         >
           Last Update: {formatTime(lastUpdate)}
         </span>
@@ -114,7 +116,7 @@ export function TopBar({ onMenuClick }) {
           onClick={sync}
           disabled={syncing}
           aria-label="Sync data"
-          title="Reconnect and re-fetch all data"
+          title={liveEnabled ? "Reconnect and refresh data" : "Refresh data"}
           style={{
             display: 'flex',
             alignItems: 'center',

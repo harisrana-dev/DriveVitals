@@ -15,8 +15,7 @@ function GetStarted() {
         </div>
         <div className="intro-nav-actions">
           <ThemeToggle />
-          <button className="btn-ghost" onClick={() => navigate("/login")}>Sign In</button>
-          <button className="btn-primary" onClick={() => navigate("/signup")}>Request Access</button>
+          <button className="btn-primary" onClick={() => navigate("/login")}>Sign in</button>
         </div>
       </header>
 
@@ -32,7 +31,7 @@ function GetStarted() {
             all in one command center.
           </p>
           <div className="intro-cta-row">
-            <button className="btn-primary btn-lg" onClick={() => navigate("/signup")}>
+            <button className="btn-primary btn-lg" onClick={() => navigate("/login")}>
               Get Started
             </button>
             <button className="btn-outline btn-lg" onClick={() => navigate("/login")}>

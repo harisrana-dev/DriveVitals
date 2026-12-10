@@ -26,6 +26,7 @@ from backend.api.websocket.security import (
     WS_AUTH_REJECT_CODE,
     WS_AUTH_REJECT_REASON,
     authenticate_ws,
+    receive_until_session_ends,
 )
 
 from backend.db.session import (
@@ -36,7 +37,7 @@ from backend.db.session import (
 router = APIRouter()
 
 
-alerts_queue: asyncio.Queue[dict] = asyncio.Queue()
+alerts_queue: asyncio.Queue[tuple[str, dict]] = asyncio.Queue()
 
 
 def _to_iso(value) -> str | None:
@@ -45,14 +46,15 @@ def _to_iso(value) -> str | None:
     return value.isoformat()
 
 
-def publish_alert_row(event_type: str, alert) -> None:
+def publish_alert_row(event_type: str, alert, company_id: str) -> None:
     """Enqueue a serialized lifecycle event for a stored Alert row.
 
     ``alert`` is an ORM ``Alert`` whose ``alert_id`` is the vehicle-scoped
     id used by the REST API. ``put_nowait`` is safe here: the worker drains
     the queue continuously and the payload is fully serialized.
     """
-    alerts_queue.put_nowait(
+    alerts_queue.put_nowait((
+        company_id,
         {
             "type": event_type,
             "alert_id": alert.alert_id,
@@ -72,21 +74,21 @@ def publish_alert_row(event_type: str, alert) -> None:
             "message": alert.message,
             "evidence": alert.evidence,
             "source": alert.source,
-        }
-    )
+        },
+    ))
 
 
 async def alerts_worker() -> None:
     """Broadcast alert events to connected WebSocket clients."""
 
     while True:
-        event = await alerts_queue.get()
+        company_id, event = await alerts_queue.get()
         try:
             payload = {
                 "type": "alert_event",
                 "data": event,
             }
-            await websocket_manager.broadcast(payload)
+            await websocket_manager.broadcast(payload, company_id)
         finally:
             alerts_queue.task_done()
 
@@ -116,7 +118,8 @@ async def alerts_websocket(
 
     await (
         websocket_manager.connect(
-            websocket
+            websocket,
+            user.company_id,
         )
     )
 
@@ -124,9 +127,10 @@ async def alerts_websocket(
         "Alerts WebSocket connected"
     )
     try:
-        while True:
-            await websocket.receive_text()
+        await receive_until_session_ends(websocket)
     except WebSocketDisconnect:
+        pass
+    finally:
         websocket_manager.disconnect(
             websocket
         )

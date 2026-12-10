@@ -16,6 +16,7 @@ from backend.api.websocket.security import (
     WS_AUTH_REJECT_CODE,
     WS_AUTH_REJECT_REASON,
     authenticate_ws,
+    receive_until_session_ends,
 )
 
 from backend.dashboard.schemas.dashboard_payload import (
@@ -125,11 +126,12 @@ async def dashboard_websocket(
 
     try:
 
-        while True:
-
-            await websocket.receive_text()
+        await receive_until_session_ends(websocket)
 
     except WebSocketDisconnect:
+        pass
+
+    finally:
 
         websocket_manager.disconnect(
             websocket

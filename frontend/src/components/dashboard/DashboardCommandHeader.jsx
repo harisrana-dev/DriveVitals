@@ -1,6 +1,8 @@
 import { memo } from 'react';
 import { RefreshCw, Activity } from 'lucide-react';
 import { useDashboard } from '../../hooks/useDashboard';
+import { useAuth } from '../../hooks/useAuth';
+import { hasLegacyLiveAccess } from '../../utils/identity';
 
 const CONNECTION_META = {
   live: { label: 'Live', color: 'var(--color-green)', bg: 'var(--color-green-bg)' },
@@ -25,6 +27,8 @@ function formatClock(ts) {
  */
 export const DashboardCommandHeader = memo(function DashboardCommandHeader() {
   const { connState, activeNow, totalFleet, lastUpdate, syncing, sync } = useDashboard();
+  const { user } = useAuth();
+  const liveEnabled = hasLegacyLiveAccess(user);
   const meta = CONNECTION_META[connState] || CONNECTION_META.offline;
   const syncTime = formatClock(lastUpdate);
   const hasLiveData = activeNow != null;
@@ -50,7 +54,7 @@ export const DashboardCommandHeader = memo(function DashboardCommandHeader() {
       </div>
 
       <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-        <div
+        {liveEnabled && <div
           style={{
             display: 'inline-flex',
             alignItems: 'center',
@@ -78,9 +82,9 @@ export const DashboardCommandHeader = memo(function DashboardCommandHeader() {
           ) : (
             <span style={{ color: 'var(--color-text-muted)' }}>Live data unavailable</span>
           )}
-        </div>
+        </div>}
 
-        <div
+        {liveEnabled && <div
           style={{
             display: 'inline-flex',
             alignItems: 'center',
@@ -99,7 +103,7 @@ export const DashboardCommandHeader = memo(function DashboardCommandHeader() {
         >
           <span style={{ width: 6, height: 6, borderRadius: '50%', background: meta.color, flexShrink: 0 }} />
           {meta.label}
-        </div>
+        </div>}
 
         {syncTime && (
           <span style={{ fontSize: 11, color: 'var(--color-text-muted)', fontVariantNumeric: 'tabular-nums' }}>
@@ -110,7 +114,7 @@ export const DashboardCommandHeader = memo(function DashboardCommandHeader() {
         <button
           onClick={() => sync()}
           disabled={syncing}
-          title="Reconnect and refresh data"
+          title={liveEnabled ? "Reconnect and refresh data" : "Refresh data"}
           style={{
             display: 'inline-flex',
             alignItems: 'center',

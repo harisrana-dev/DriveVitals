@@ -53,14 +53,16 @@ class AccessService:
         await self.session.commit()
         return company
 
-    async def accounts(self, company_id: str, limit: int, offset: int):
+    async def accounts(self, company_id: str, limit: int, offset: int) -> tuple[list[User], int]:
         await self.company(company_id)
         query = select(User).where(User.company_id == company_id)
-        count = await self.session.scalar(select(func.count()).select_from(query.subquery()))
+        count = (await self.session.execute(
+            select(func.count()).select_from(query.subquery())
+        )).scalar_one()
         rows = await self.session.scalars(
             query.order_by(User.created_at.desc(), User.user_id).limit(limit).offset(offset)
         )
-        return rows.all(), count
+        return list(rows.all()), count
 
     async def create_account(self, company_id: str, payload: AccountCreate) -> User:
         await self.company(company_id)

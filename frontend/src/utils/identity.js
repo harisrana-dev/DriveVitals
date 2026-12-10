@@ -1,4 +1,9 @@
+const LEGACY_COMPANY_ID = '00000000-0000-0000-0000-000000000001';
+
 const roleLabels = {
+  super_admin: 'Super Admin',
+  sub_admin: 'Sub-admin',
+  truck: 'Truck Account',
   admin: 'Fleet Admin',
   operator: 'Fleet Operator',
   viewer: 'Viewer',
@@ -36,15 +41,26 @@ function isViewer(user) {
   return hasRole(user, 'viewer');
 }
 
+function hasLegacyLiveAccess(user) {
+  return user?.company_id === LEGACY_COMPANY_ID;
+}
+
+// Mirrors the backend's require_operator_or_admin: who may change fleet data.
+function canOperate(user) {
+  return hasAnyRole(user, ['admin', 'sub_admin', 'operator']);
+}
+
 function canAccessSettings(user) {
-  return isAdmin(user);
+  return isAdmin(user) && hasLegacyLiveAccess(user);
 }
 
 export {
   canAccessSettings,
+  canOperate,
   getInitials,
   getRoleLabel,
   hasAnyRole,
+  hasLegacyLiveAccess,
   hasRole,
   isAdmin,
   isOperator,

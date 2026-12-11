@@ -1,0 +1,27 @@
+digraph G { rankdir=TB; bgcolor=white; pad=0.4; nodesep=0.35; ranksep=0.55; splines=spline;
+ fontname="Helvetica";
+ node [fontname="Helvetica"]; edge [fontname="Helvetica", fontsize=11, color="#34506b", penwidth=1.6, arrowsize=1.0, labeldistance=2];
+P3 [shape=none, margin=0, label=<<TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" STYLE="ROUNDED" BGCOLOR="#eeeeee"><TR><TD BORDER="0" SIDES="B" ALIGN="CENTER"><B>3.0</B></TD></TR><HR/><TR><TD>Generate Telemetry</TD></TR></TABLE>>, fontname="Helvetica", fontsize=14];
+P2 [shape=none, margin=0, label=<<TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" STYLE="ROUNDED" BGCOLOR="#eeeeee"><TR><TD BORDER="0" SIDES="B" ALIGN="CENTER"><B>2.0</B></TD></TR><HR/><TR><TD>Configure<BR/>(settings)</TD></TR></TABLE>>, fontname="Helvetica", fontsize=14];
+P5 [shape=none, margin=0, label=<<TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" STYLE="ROUNDED" BGCOLOR="#eeeeee"><TR><TD BORDER="0" SIDES="B" ALIGN="CENTER"><B>5.0</B></TD></TR><HR/><TR><TD>Store and Retrieve</TD></TR></TABLE>>, fontname="Helvetica", fontsize=14];
+P6 [shape=none, margin=0, label=<<TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" STYLE="ROUNDED" BGCOLOR="#eeeeee"><TR><TD BORDER="0" SIDES="B" ALIGN="CENTER"><B>6.0</B></TD></TR><HR/><TR><TD>Deliver Data</TD></TR></TABLE>>, fontname="Helvetica", fontsize=14];
+A [shape=none, margin=0, label=<<TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" STYLE="ROUNDED" BGCOLOR="#eaf2fb"><TR><TD BORDER="0" SIDES="B" ALIGN="CENTER"><B>4.1</B></TD></TR><HR/><TR><TD>Detect behaviour<BR/>events</TD></TR></TABLE>>, fontname="Helvetica", fontsize=14];
+B [shape=none, margin=0, label=<<TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" STYLE="ROUNDED" BGCOLOR="#eaf2fb"><TR><TD BORDER="0" SIDES="B" ALIGN="CENTER"><B>4.2</B></TD></TR><HR/><TR><TD>Score vehicle<BR/>health</TD></TR></TABLE>>, fontname="Helvetica", fontsize=14];
+C [shape=none, margin=0, label=<<TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" STYLE="ROUNDED" BGCOLOR="#eaf2fb"><TR><TD BORDER="0" SIDES="B" ALIGN="CENTER"><B>4.3</B></TD></TR><HR/><TR><TD>Compute trip and<BR/>driver scores</TD></TR></TABLE>>, fontname="Helvetica", fontsize=14];
+M [shape=none, margin=0, label=<<TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" STYLE="ROUNDED" BGCOLOR="#eaf2fb"><TR><TD BORDER="0" SIDES="B" ALIGN="CENTER"><B>4.4</B></TD></TR><HR/><TR><TD>Estimate<BR/>maintenance</TD></TR></TABLE>>, fontname="Helvetica", fontsize=14];
+L [shape=none, margin=0, label=<<TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" STYLE="ROUNDED" BGCOLOR="#eaf2fb"><TR><TD BORDER="0" SIDES="B" ALIGN="CENTER"><B>4.5</B></TD></TR><HR/><TR><TD>Generate and de-<BR/>duplicate alerts</TD></TR></TABLE>>, fontname="Helvetica", fontsize=14];
+P2 -> A [label=<Thresholds>];
+P3 -> A [label=<Telemetry sample>];
+P3 -> B [label=<Telemetry sample>];
+A -> C [label=<Behaviour events>];
+B -> M [label=<Subsystem scores>];
+C -> M [label=<Trip summary>];
+A -> L [label=<Event conditions>];
+B -> L [label=<Health state>];
+M -> L [label=<Recommendations>];
+C -> P5 [label=<Trip score, grade,<BR/>driver statistics>];
+B -> P5 [label=<Health snapshot>];
+M -> P5 [label=<Maintenance records>];
+L -> P5 [label=<New / resolved alerts>];
+A -> P6 [label=<Live snapshot>];
+}

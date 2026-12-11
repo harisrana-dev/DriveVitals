@@ -1,0 +1,24 @@
+digraph G { rankdir=TB; bgcolor=white; pad=0.4; nodesep=0.35; ranksep=0.55; splines=spline;
+ fontname="Helvetica";
+ node [fontname="Helvetica"]; edge [fontname="Helvetica", fontsize=11, color="#34506b", penwidth=1.6, arrowsize=1.0, labeldistance=2];
+U [shape=box, peripheries=2, style=filled, fillcolor="#fff4d6", fontname="Helvetica-Bold", fontsize=15, margin="0.25,0.15", label=<Operator, Viewer, Truck<BR/>Account, Company Admin>];
+P1 [shape=none, margin=0, label=<<TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" STYLE="ROUNDED" BGCOLOR="#eeeeee"><TR><TD BORDER="0" SIDES="B" ALIGN="CENTER"><B>1.0</B></TD></TR><HR/><TR><TD>Manage Access</TD></TR></TABLE>>, fontname="Helvetica", fontsize=14];
+P4 [shape=none, margin=0, label=<<TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" STYLE="ROUNDED" BGCOLOR="#eeeeee"><TR><TD BORDER="0" SIDES="B" ALIGN="CENTER"><B>4.0</B></TD></TR><HR/><TR><TD>Analyse Telemetry</TD></TR></TABLE>>, fontname="Helvetica", fontsize=14];
+P5 [shape=none, margin=0, label=<<TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" STYLE="ROUNDED" BGCOLOR="#eeeeee"><TR><TD BORDER="0" SIDES="B" ALIGN="CENTER"><B>5.0</B></TD></TR><HR/><TR><TD>Store and Retrieve</TD></TR></TABLE>>, fontname="Helvetica", fontsize=14];
+A [shape=none, margin=0, label=<<TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" STYLE="ROUNDED" BGCOLOR="#eaf2fb"><TR><TD BORDER="0" SIDES="B" ALIGN="CENTER"><B>6.1</B></TD></TR><HR/><TR><TD>Authenticate and<BR/>authorise request</TD></TR></TABLE>>, fontname="Helvetica", fontsize=14];
+B [shape=none, margin=0, label=<<TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" STYLE="ROUNDED" BGCOLOR="#eaf2fb"><TR><TD BORDER="0" SIDES="B" ALIGN="CENTER"><B>6.2</B></TD></TR><HR/><TR><TD>Serve REST<BR/>queries</TD></TR></TABLE>>, fontname="Helvetica", fontsize=14];
+C [shape=none, margin=0, label=<<TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" STYLE="ROUNDED" BGCOLOR="#eaf2fb"><TR><TD BORDER="0" SIDES="B" ALIGN="CENTER"><B>6.3</B></TD></TR><HR/><TR><TD>Route update<BR/>actions</TD></TR></TABLE>>, fontname="Helvetica", fontsize=14];
+S [shape=none, margin=0, label=<<TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" STYLE="ROUNDED" BGCOLOR="#eaf2fb"><TR><TD BORDER="0" SIDES="B" ALIGN="CENTER"><B>6.4</B></TD></TR><HR/><TR><TD>Build snapshots<BR/>(per company)</TD></TR></TABLE>>, fontname="Helvetica", fontsize=14];
+W [shape=none, margin=0, label=<<TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" STYLE="ROUNDED" BGCOLOR="#eaf2fb"><TR><TD BORDER="0" SIDES="B" ALIGN="CENTER"><B>6.5</B></TD></TR><HR/><TR><TD>Broadcast on<BR/>/ws channels</TD></TR></TABLE>>, fontname="Helvetica", fontsize=14];
+U -> A [label=<Request / WebSocket<BR/>upgrade + token>];
+A -> P1 [dir=both, label=<→ Token<BR/>← Identity, role,<BR/>company>];
+A -> B [label=<Authorised read>];
+A -> C [label=<Authorised action>];
+B -> P5 [dir=both, label=<→ Query<BR/>← Results>];
+C -> P5 [label=<Update request>];
+B -> U [label=<JSON responses>];
+C -> U [label=<Success / 403 / 409>];
+P4 -> S [label=<Snapshots, alert events>];
+S -> W [label=<Dashboard, trip,<BR/>alert messages>];
+W -> U [label=<Live updates<BR/>(own company only)>];
+}

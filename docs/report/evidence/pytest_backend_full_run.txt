@@ -1,0 +1,1305 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.7.0 -- /tmp/claude-1000/s/667348231894/scratchpad/bv/bin/python
+rootdir: /home/wahad-ahmed/Documents/GitHub/DriveVitals
+configfile: pytest.ini
+testpaths: tests
+plugins: asyncio-1.4.0, timeout-2.4.0, anyio-4.16.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+timeout: 60.0s
+timeout method: signal
+timeout func_only: False
+collecting ... collected 412 items
+
+tests/api/test_alerts.py::TestAlerts::test_list_alerts PASSED            [  0%]
+tests/api/test_alerts.py::TestAlerts::test_list_alerts_by_vehicle PASSED [  0%]
+tests/api/test_alerts.py::TestAlerts::test_list_alerts_filter_by_severity PASSED [  0%]
+tests/api/test_alerts.py::TestAlerts::test_list_alerts_filter_by_type PASSED [  0%]
+tests/api/test_alerts.py::TestAlerts::test_list_alerts_filter_by_acknowledged PASSED [  1%]
+tests/api/test_alerts.py::TestAlerts::test_list_alerts_combined_filters PASSED [  1%]
+tests/api/test_alerts.py::TestAlerts::test_list_alerts_unknown_vehicle PASSED [  1%]
+tests/api/test_alerts.py::TestAlerts::test_list_alerts_pagination PASSED [  1%]
+tests/api/test_alerts.py::TestAlerts::test_list_alerts_invalid_pagination PASSED [  2%]
+tests/api/test_alerts.py::TestAlerts::test_list_alerts_filter_by_status PASSED [  2%]
+tests/api/test_alerts.py::TestAlerts::test_list_alerts_filter_by_category PASSED [  2%]
+tests/api/test_alerts.py::TestAlerts::test_list_alerts_filter_by_driver PASSED [  2%]
+tests/api/test_alerts.py::TestAlerts::test_list_alerts_filter_by_time_range PASSED [  3%]
+tests/api/test_alerts.py::TestAlerts::test_list_alerts_returns_canonical_fields PASSED [  3%]
+tests/api/test_alerts.py::TestAlerts::test_alert_stats PASSED            [  3%]
+tests/api/test_alerts.py::TestAlerts::test_alert_stats_filtered PASSED   [  3%]
+tests/api/test_alerts.py::TestAlerts::test_acknowledge_alert PASSED      [  4%]
+tests/api/test_alerts.py::TestAlerts::test_acknowledge_alert_is_idempotent PASSED [  4%]
+tests/api/test_alerts.py::TestAlerts::test_acknowledge_unknown_alert PASSED [  4%]
+tests/api/test_alerts.py::TestAlerts::test_resolve_alert PASSED          [  4%]
+tests/api/test_alerts.py::TestAlerts::test_resolve_alert_is_idempotent PASSED [  5%]
+tests/api/test_alerts.py::TestAlerts::test_resolve_unknown_alert PASSED  [  5%]
+tests/api/test_auth.py::TestAccountProvisioning::test_public_signup_is_disabled PASSED [  5%]
+tests/api/test_auth.py::TestAccountProvisioning::test_admin_provisions_operator_with_normalized_email PASSED [  5%]
+tests/api/test_auth.py::TestAccountProvisioning::test_invalid_account_details_are_rejected[overrides0] PASSED [  6%]
+tests/api/test_auth.py::TestAccountProvisioning::test_invalid_account_details_are_rejected[overrides1] PASSED [  6%]
+tests/api/test_auth.py::TestAccountProvisioning::test_invalid_account_details_are_rejected[overrides2] PASSED [  6%]
+tests/api/test_auth.py::TestLogin::test_login_returns_token_and_user PASSED [  6%]
+tests/api/test_auth.py::TestLogin::test_login_rejects_unknown_email PASSED [  7%]
+tests/api/test_auth.py::TestLogin::test_login_rejects_wrong_password PASSED [  7%]
+tests/api/test_auth.py::TestLogin::test_login_error_is_identical_for_unknown_email_and_wrong_password PASSED [  7%]
+tests/api/test_auth.py::TestLogin::test_login_rejects_inactive_user PASSED [  7%]
+tests/api/test_auth.py::TestLogin::test_login_records_user_agent PASSED  [  8%]
+tests/api/test_auth.py::TestLogin::test_login_prunes_expired_sessions PASSED [  8%]
+tests/api/test_auth.py::TestMe::test_me_requires_token PASSED            [  8%]
+tests/api/test_auth.py::TestMe::test_me_rejects_garbage_token PASSED     [  8%]
+tests/api/test_auth.py::TestMe::test_me_returns_public_user_without_secrets PASSED [  8%]
+tests/api/test_auth.py::TestMe::test_me_rejects_revoked_token PASSED     [  9%]
+tests/api/test_auth.py::TestMe::test_me_rejects_expired_token PASSED     [  9%]
+tests/api/test_auth.py::TestLogout::test_logout_revokes_token PASSED     [  9%]
+tests/api/test_auth.py::TestLogout::test_logout_is_idempotent PASSED     [  9%]
+tests/api/test_auth.py::TestLogout::test_logout_requires_token PASSED    [ 10%]
+tests/api/test_auth.py::TestLogout::test_login_after_logout_creates_fresh_session PASSED [ 10%]
+tests/api/test_auth.py::TestTokenFormat::test_tokens_are_opaque_and_stored_hashed PASSED [ 10%]
+tests/api/test_auth.py::TestTokenFormat::test_raw_token_not_stored_in_database PASSED [ 10%]
+tests/api/test_auth.py::TestAuthSessionValidation::test_valid_session_returns_user PASSED [ 11%]
+tests/api/test_auth.py::TestAuthSessionValidation::test_one_use_after_revocation_is_rejected PASSED [ 11%]
+tests/api/test_auth.py::TestAuthSessionValidation::test_authenticate_ws_accepts_valid_token PASSED [ 11%]
+tests/api/test_auth.py::TestAuthSessionValidation::test_authenticate_ws_rejects_missing_token PASSED [ 11%]
+tests/api/test_auth.py::TestAuthSessionValidation::test_authenticate_ws_rejects_invalid_token PASSED [ 12%]
+tests/api/test_auth.py::TestAuthSessionValidation::test_authenticate_ws_rejects_expired_token PASSED [ 12%]
+tests/api/test_auth.py::TestEndpointAccess::test_fleet_endpoints_require_authentication PASSED [ 12%]
+tests/api/test_auth.py::TestEndpointAccess::test_system_endpoints_stay_anonymous PASSED [ 12%]
+tests/api/test_auth.py::TestViewerProfile::test_viewer_can_read_own_profile PASSED [ 13%]
+tests/api/test_authorization.py::TestMutationAuthorization::test_mutations_reject_anonymous[DELETE-/api/v1/trips/aborted-None] PASSED [ 13%]
+tests/api/test_authorization.py::TestMutationAuthorization::test_mutations_reject_anonymous[DELETE-/api/v1/trips/t-5-None] PASSED [ 13%]
+tests/api/test_authorization.py::TestMutationAuthorization::test_mutations_reject_anonymous[POST-/api/v1/alerts/a-1/acknowledge-None] PASSED [ 13%]
+tests/api/test_authorization.py::TestMutationAuthorization::test_mutations_reject_anonymous[POST-/api/v1/alerts/a-1/resolve-None] PASSED [ 14%]
+tests/api/test_authorization.py::TestMutationAuthorization::test_mutations_reject_viewer[DELETE-/api/v1/trips/aborted-None] PASSED [ 14%]
+tests/api/test_authorization.py::TestMutationAuthorization::test_mutations_reject_viewer[DELETE-/api/v1/trips/t-5-None] PASSED [ 14%]
+tests/api/test_authorization.py::TestMutationAuthorization::test_mutations_reject_viewer[POST-/api/v1/alerts/a-1/acknowledge-None] PASSED [ 14%]
+tests/api/test_authorization.py::TestMutationAuthorization::test_mutations_reject_viewer[POST-/api/v1/alerts/a-1/resolve-None] PASSED [ 15%]
+tests/api/test_authorization.py::TestMutationAuthorization::test_mutations_accepted_for_operator[DELETE-/api/v1/trips/aborted-None] PASSED [ 15%]
+tests/api/test_authorization.py::TestMutationAuthorization::test_mutations_accepted_for_operator[DELETE-/api/v1/trips/t-5-None] PASSED [ 15%]
+tests/api/test_authorization.py::TestMutationAuthorization::test_mutations_accepted_for_operator[POST-/api/v1/alerts/a-1/acknowledge-None] PASSED [ 15%]
+tests/api/test_authorization.py::TestMutationAuthorization::test_mutations_accepted_for_operator[POST-/api/v1/alerts/a-1/resolve-None] PASSED [ 16%]
+tests/api/test_authorization.py::TestMaintenanceAuthorization::test_maintenance_complete_rejects_anonymous PASSED [ 16%]
+tests/api/test_authorization.py::TestMaintenanceAuthorization::test_maintenance_complete_rejects_viewer PASSED [ 16%]
+tests/api/test_authorization.py::TestMaintenanceAuthorization::test_maintenance_complete_allows_operator PASSED [ 16%]
+tests/api/test_authorization.py::TestMaintenanceAuthorization::test_maintenance_complete_allows_admin PASSED [ 16%]
+tests/api/test_authorization.py::TestSettingsAuthorization::test_settings_rejects_anonymous PASSED [ 17%]
+tests/api/test_authorization.py::TestSettingsAuthorization::test_settings_rejects_viewer PASSED [ 17%]
+tests/api/test_authorization.py::TestSettingsAuthorization::test_settings_rejects_operator PASSED [ 17%]
+tests/api/test_authorization.py::TestSettingsAuthorization::test_settings_allows_admin PASSED [ 17%]
+tests/api/test_authorization.py::TestFleetReadAuthorization::test_fleet_reads_require_auth[/api/v1/vehicles] PASSED [ 18%]
+tests/api/test_authorization.py::TestFleetReadAuthorization::test_fleet_reads_require_auth[/api/v1/vehicles/v-1] PASSED [ 18%]
+tests/api/test_authorization.py::TestFleetReadAuthorization::test_fleet_reads_require_auth[/api/v1/drivers] PASSED [ 18%]
+tests/api/test_authorization.py::TestFleetReadAuthorization::test_fleet_reads_require_auth[/api/v1/routes] PASSED [ 18%]
+tests/api/test_authorization.py::TestFleetReadAuthorization::test_fleet_reads_require_auth[/api/v1/trips] PASSED [ 19%]
+tests/api/test_authorization.py::TestFleetReadAuthorization::test_fleet_reads_require_auth[/api/v1/alerts] PASSED [ 19%]
+tests/api/test_authorization.py::TestFleetReadAuthorization::test_fleet_reads_require_auth[/api/v1/maintenance] PASSED [ 19%]
+tests/api/test_authorization.py::TestFleetReadAuthorization::test_fleet_reads_require_auth[/api/v1/telemetry?latest=true] PASSED [ 19%]
+tests/api/test_authorization.py::TestFleetReadAuthorization::test_fleet_reads_require_auth[/api/v1/vehicle-health] PASSED [ 20%]
+tests/api/test_authorization.py::TestFleetReadAuthorization::test_health_remains_public PASSED [ 20%]
+tests/api/test_authorization.py::TestForbiddenIsNeverUnauthorized::test_viewer_role_mismatch_returns_403 PASSED [ 20%]
+tests/api/test_bootstrap_admin.py::TestReadBootstrapConfig::test_returns_none_when_fully_unconfigured PASSED [ 20%]
+tests/api/test_bootstrap_admin.py::TestReadBootstrapConfig::test_raises_on_partial_configuration PASSED [ 21%]
+tests/api/test_bootstrap_admin.py::TestReadBootstrapConfig::test_lowercases_email PASSED [ 21%]
+tests/api/test_bootstrap_admin.py::TestBootstrapAdmin::test_creates_admin_on_empty_database PASSED [ 21%]
+tests/api/test_bootstrap_admin.py::TestBootstrapAdmin::test_lowercased_email_is_created PASSED [ 21%]
+tests/api/test_bootstrap_admin.py::TestBootstrapAdmin::test_is_idempotent_after_creation PASSED [ 22%]
+tests/api/test_bootstrap_admin.py::TestBootstrapAdmin::test_creates_platform_admin_without_promoting_existing_users PASSED [ 22%]
+tests/api/test_bootstrap_admin.py::TestBootstrapAdmin::test_not_configured PASSED [ 22%]
+tests/api/test_bootstrap_admin.py::TestBootstrapAdmin::test_partial_config_is_fatal PASSED [ 22%]
+tests/api/test_company_access.py::test_company_roles_and_fleet_access_are_isolated FAILED [ 23%]
+tests/api/test_company_live_fleets.py::test_broadcast_reaches_only_the_owning_company PASSED [ 23%]
+tests/api/test_company_live_fleets.py::test_company_vehicles_stream_live_into_their_own_fleet PASSED [ 23%]
+tests/api/test_digital_twin.py::test_status_requires_authentication PASSED [ 23%]
+tests/api/test_digital_twin.py::test_status_forbidden_for_non_admin PASSED [ 24%]
+tests/api/test_digital_twin.py::test_status_ok_for_admin PASSED          [ 24%]
+tests/api/test_digital_twin.py::test_management_endpoints_require_admin PASSED [ 24%]
+tests/api/test_digital_twin.py::test_create_and_list_driver PASSED       [ 24%]
+tests/api/test_digital_twin.py::test_update_and_delete_driver PASSED     [ 25%]
+tests/api/test_digital_twin.py::test_create_and_update_vehicle PASSED    [ 25%]
+tests/api/test_digital_twin.py::test_create_and_update_route PASSED      [ 25%]
+tests/api/test_digital_twin.py::test_assignment_crud PASSED              [ 25%]
+tests/api/test_digital_twin.py::test_scenario_lifecycle PASSED           [ 25%]
+tests/api/test_digital_twin.py::test_activate_requires_assignments PASSED [ 26%]
+tests/api/test_digital_twin.py::test_launch_unavailable_without_controller PASSED [ 26%]
+tests/api/test_digital_twin.py::test_scenario_read_serializes_persisted_assignments PASSED [ 26%]
+tests/api/test_digital_twin.py::test_scenario_without_assignments_returns_empty_assignment_ids PASSED [ 26%]
+tests/api/test_digital_twin.py::test_delete_scenario_removes_child_runs PASSED [ 27%]
+tests/api/test_digital_twin.py::test_delete_scenario_without_runs_succeeds PASSED [ 27%]
+tests/api/test_digital_twin.py::test_delete_running_scenario_blocked PASSED [ 27%]
+tests/api/test_digital_twin.py::test_create_scenario_with_comma_separated_assignment_ids PASSED [ 27%]
+tests/api/test_digital_twin.py::test_create_scenario_with_repeated_assignment_ids PASSED [ 28%]
+tests/api/test_digital_twin.py::test_create_scenario_invalid_assignment_id_creates_nothing PASSED [ 28%]
+tests/api/test_digital_twin.py::test_create_scenario_single_assignment_keeps_working PASSED [ 28%]
+tests/api/test_driver_statistics.py::TestDriverStatistics::test_list_driver_statistics PASSED [ 28%]
+tests/api/test_driver_statistics.py::TestDriverStatistics::test_get_driver_statistics PASSED [ 29%]
+tests/api/test_driver_statistics.py::TestDriverStatistics::test_get_driver_statistics_not_found PASSED [ 29%]
+tests/api/test_drivers.py::TestDrivers::test_list_drivers PASSED         [ 29%]
+tests/api/test_drivers.py::TestDrivers::test_list_drivers_pagination PASSED [ 29%]
+tests/api/test_drivers.py::TestDrivers::test_list_drivers_invalid_pagination PASSED [ 30%]
+tests/api/test_drivers.py::TestDrivers::test_get_driver PASSED           [ 30%]
+tests/api/test_drivers.py::TestDrivers::test_get_driver_not_found PASSED [ 30%]
+tests/api/test_empty.py::TestEmptyDatabase::test_empty_collections PASSED [ 30%]
+tests/api/test_empty.py::TestEmptyDatabase::test_empty_detail_endpoints_return_404 PASSED [ 31%]
+tests/api/test_empty.py::TestEmptyDatabase::test_empty_pagination PASSED [ 31%]
+tests/api/test_maintenance.py::TestMaintenance::test_list_maintenance PASSED [ 31%]
+tests/api/test_maintenance.py::TestMaintenance::test_list_maintenance_by_vehicle PASSED [ 31%]
+tests/api/test_maintenance.py::TestMaintenance::test_list_maintenance_filter_by_priority PASSED [ 32%]
+tests/api/test_maintenance.py::TestMaintenance::test_list_maintenance_filter_by_component PASSED [ 32%]
+tests/api/test_maintenance.py::TestMaintenance::test_list_maintenance_filtered_vehicle PASSED [ 32%]
+tests/api/test_maintenance.py::TestMaintenance::test_list_maintenance_unknown_vehicle PASSED [ 32%]
+tests/api/test_maintenance.py::TestMaintenance::test_list_maintenance_pagination PASSED [ 33%]
+tests/api/test_maintenance.py::TestMaintenance::test_list_maintenance_invalid_pagination PASSED [ 33%]
+tests/api/test_maintenance.py::TestMaintenance::test_list_maintenance_filter_by_status PASSED [ 33%]
+tests/api/test_maintenance.py::TestMaintenance::test_list_maintenance_filter_by_status_completed PASSED [ 33%]
+tests/api/test_maintenance.py::TestMaintenance::test_list_maintenance_exposes_data_trust_fields PASSED [ 33%]
+tests/api/test_maintenance.py::TestMaintenance::test_list_maintenance_sort_by_due_odometer PASSED [ 34%]
+tests/api/test_maintenance.py::TestMaintenance::test_complete_maintenance PASSED [ 34%]
+tests/api/test_maintenance.py::TestMaintenance::test_complete_maintenance_idempotent PASSED [ 34%]
+tests/api/test_maintenance.py::TestMaintenance::test_complete_maintenance_defaults_odometer_to_due PASSED [ 34%]
+tests/api/test_maintenance.py::TestMaintenance::test_complete_maintenance_not_found PASSED [ 35%]
+tests/api/test_maintenance_reconciliation.py::TestMaintenanceUpsert::test_upsert_records_created_at_now_and_due_date PASSED [ 35%]
+tests/api/test_maintenance_reconciliation.py::TestMaintenanceUpsert::test_upsert_updates_pending_row_without_resetting_created_at PASSED [ 35%]
+tests/api/test_maintenance_reconciliation.py::TestMaintenanceUpsert::test_upsert_updates_legacy_pending_row PASSED [ 35%]
+tests/api/test_maintenance_reconciliation.py::TestMaintenanceUpsert::test_upsert_mints_fresh_id_after_completion PASSED [ 36%]
+tests/api/test_maintenance_reconciliation.py::TestMaintenanceComplete::test_complete_is_idempotent PASSED [ 36%]
+tests/api/test_maintenance_reconciliation.py::TestMaintenanceComplete::test_complete_defaults_odometer_to_due PASSED [ 36%]
+tests/api/test_maintenance_reconciliation.py::TestMaintenanceComplete::test_complete_unknown_returns_none PASSED [ 36%]
+tests/api/test_maintenance_reconciliation.py::TestMaintenanceReconciliation::test_reconcile_keeps_canonical_row_and_removes_legacy PASSED [ 37%]
+tests/api/test_maintenance_reconciliation.py::TestMaintenanceReconciliation::test_reconcile_without_canonical_keeps_latest_created PASSED [ 37%]
+tests/api/test_maintenance_reconciliation.py::TestMaintenanceReconciliation::test_reconcile_leaves_completed_history_alone PASSED [ 37%]
+tests/api/test_routes.py::TestRoutes::test_list_routes PASSED            [ 37%]
+tests/api/test_routes.py::TestRoutes::test_list_routes_pagination PASSED [ 38%]
+tests/api/test_routes.py::TestRoutes::test_get_route PASSED              [ 38%]
+tests/api/test_routes.py::TestRoutes::test_get_route_not_found PASSED    [ 38%]
+tests/api/test_settings.py::TestSettingsAuthorization::test_get_settings_rejects_anonymous PASSED [ 38%]
+tests/api/test_settings.py::TestSettingsAuthorization::test_get_settings_rejects_viewer PASSED [ 39%]
+tests/api/test_settings.py::TestSettingsAuthorization::test_get_settings_rejects_operator PASSED [ 39%]
+tests/api/test_settings.py::TestSettingsAuthorization::test_get_settings_allows_admin PASSED [ 39%]
+tests/api/test_settings.py::TestSettingsAuthorization::test_patch_settings_rejects_anonymous PASSED [ 39%]
+tests/api/test_settings.py::TestSettingsAuthorization::test_patch_settings_rejects_viewer PASSED [ 40%]
+tests/api/test_settings.py::TestSettingsAuthorization::test_patch_settings_rejects_operator PASSED [ 40%]
+tests/api/test_settings.py::TestSettingsAuthorization::test_patch_settings_allows_admin PASSED [ 40%]
+tests/api/test_settings.py::TestSettingsResponseStructure::test_full_settings_has_required_sections PASSED [ 40%]
+tests/api/test_settings.py::TestSettingsResponseStructure::test_account_contains_identity PASSED [ 41%]
+tests/api/test_settings.py::TestSettingsResponseStructure::test_system_contains_runtime_info PASSED [ 41%]
+tests/api/test_settings.py::TestSettingsResponseStructure::test_analytics_has_both_subsections PASSED [ 41%]
+tests/api/test_settings.py::TestSettingsDefaults::test_defaults_returned_when_no_db_rows PASSED [ 41%]
+tests/api/test_settings.py::TestSettingsDefaults::test_driver_statistics_defaults PASSED [ 41%]
+tests/api/test_settings.py::TestSettingsPersistence::test_patch_creates_settings_row PASSED [ 42%]
+tests/api/test_settings.py::TestSettingsPersistence::test_patch_updates_existing_row PASSED [ 42%]
+tests/api/test_settings.py::TestSettingsPersistence::test_get_category_returns_category PASSED [ 42%]
+tests/api/test_settings.py::TestSettingsPersistence::test_unknown_category_returns_404 PASSED [ 42%]
+tests/api/test_settings.py::TestSettingsPersistence::test_patch_unknown_category_returns_404 PASSED [ 43%]
+tests/api/test_settings.py::TestSettingsValidation::test_invalid_window_size_rejected PASSED [ 43%]
+tests/api/test_settings.py::TestSettingsValidation::test_negative_weight_rejected PASSED [ 43%]
+tests/api/test_settings.py::TestSettingsValidation::test_weights_not_summing_to_one_rejected PASSED [ 43%]
+tests/api/test_settings.py::TestSettingsValidation::test_valid_weight_update_accepted PASSED [ 44%]
+tests/api/test_settings.py::TestSettingsNoSecrets::test_settings_response_contains_no_secrets PASSED [ 44%]
+tests/api/test_settings_integration.py::TestSettingsRuntimeIntegration::test_persisted_health_config_is_consumed_by_engine PASSED [ 44%]
+tests/api/test_settings_integration.py::TestSettingsRuntimeIntegration::test_defaults_are_used_when_no_db_row PASSED [ 44%]
+tests/api/test_settings_integration.py::TestSettingsRuntimeIntegration::test_persisted_window_size_is_used_by_engine PASSED [ 45%]
+tests/api/test_settings_integration.py::TestSettingsRuntimeIntegration::test_persisted_weights_are_consumed_by_engine PASSED [ 45%]
+tests/api/test_system.py::TestSystem::test_health PASSED                 [ 45%]
+tests/api/test_system.py::TestSystem::test_version PASSED                [ 45%]
+tests/api/test_system.py::TestSystem::test_status PASSED                 [ 46%]
+tests/api/test_telemetry.py::TestTelemetry::test_list_telemetry PASSED   [ 46%]
+tests/api/test_telemetry.py::TestTelemetry::test_list_telemetry_for_vehicle PASSED [ 46%]
+tests/api/test_telemetry.py::TestTelemetry::test_list_telemetry_for_unknown_vehicle PASSED [ 46%]
+tests/api/test_telemetry.py::TestTelemetry::test_list_telemetry_latest PASSED [ 47%]
+tests/api/test_telemetry.py::TestTelemetry::test_list_telemetry_latest_for_vehicle PASSED [ 47%]
+tests/api/test_telemetry.py::TestTelemetry::test_list_telemetry_pagination PASSED [ 47%]
+tests/api/test_telemetry.py::TestTelemetry::test_list_telemetry_invalid_pagination PASSED [ 47%]
+tests/api/test_trip_deletion.py::TestDeleteTrip::test_delete_aborted_trip PASSED [ 48%]
+tests/api/test_trip_deletion.py::TestDeleteTrip::test_delete_aborted_trip_second_delete_is_404 PASSED [ 48%]
+tests/api/test_trip_deletion.py::TestDeleteTrip::test_delete_completed_trip_rejected PASSED [ 48%]
+tests/api/test_trip_deletion.py::TestDeleteTrip::test_delete_in_progress_trip_rejected PASSED [ 48%]
+tests/api/test_trip_deletion.py::TestDeleteTrip::test_delete_unknown_trip_404 PASSED [ 49%]
+tests/api/test_trip_deletion.py::TestDeleteTrip::test_delete_aborted_trip_removes_trip_scoped_children_only PASSED [ 49%]
+tests/api/test_trip_deletion.py::TestDeleteAllAborted::test_bulk_delete_aborted PASSED [ 49%]
+tests/api/test_trip_deletion.py::TestDeleteAllAborted::test_bulk_delete_aborted_is_idempotent PASSED [ 49%]
+tests/api/test_trip_deletion.py::TestDeleteAllAborted::test_bulk_delete_aborted_removes_children PASSED [ 50%]
+tests/api/test_trip_deletion.py::TestDeleteAllAborted::test_bulk_delete_aborted_empty_database PASSED [ 50%]
+tests/api/test_trip_deletion.py::TestPaginationRegression::test_pagination_reconciles_after_individual_delete PASSED [ 50%]
+tests/api/test_trip_deletion.py::TestPaginationRegression::test_pagination_reconciles_after_bulk_delete PASSED [ 50%]
+tests/api/test_trip_deletion.py::TestPaginationRegression::test_kpi_aggregates_exclude_deleted_trips PASSED [ 50%]
+tests/api/test_trips.py::TestTrips::test_list_trips PASSED               [ 51%]
+tests/api/test_trips.py::TestTrips::test_list_trips_filter_by_vehicle PASSED [ 51%]
+tests/api/test_trips.py::TestTrips::test_list_trips_filter_by_driver PASSED [ 51%]
+tests/api/test_trips.py::TestTrips::test_list_trips_filter_by_completed PASSED [ 51%]
+tests/api/test_trips.py::TestTrips::test_list_trips_pagination PASSED    [ 52%]
+tests/api/test_trips.py::TestTrips::test_list_trips_invalid_pagination PASSED [ 52%]
+tests/api/test_trips.py::TestTrips::test_get_trip PASSED                 [ 52%]
+tests/api/test_trips.py::TestTrips::test_get_trip_not_found PASSED       [ 52%]
+tests/api/test_trips.py::TestTrips::test_get_trip_completed_contract PASSED [ 53%]
+tests/api/test_trips.py::TestTrips::test_get_trip_active_contract PASSED [ 53%]
+tests/api/test_trips.py::TestTrips::test_get_trip_aborted PASSED         [ 53%]
+tests/api/test_trips.py::TestTrips::test_list_trips_filter_by_status PASSED [ 53%]
+tests/api/test_trips.py::TestTrips::test_list_trips_filter_by_multiple_statuses PASSED [ 54%]
+tests/api/test_trips.py::TestTrips::test_list_trips_status_precedence_over_completed PASSED [ 54%]
+tests/api/test_trips.py::TestTrips::test_list_trips_filter_by_route_type PASSED [ 54%]
+tests/api/test_trips.py::TestTrips::test_list_trips_deterministic_ordering PASSED [ 54%]
+tests/api/test_trips.py::TestTrips::test_list_trips_status_pagination PASSED [ 55%]
+tests/api/test_vehicle_health.py::TestVehicleHealth::test_list_vehicle_health PASSED [ 55%]
+tests/api/test_vehicle_health.py::TestVehicleHealth::test_list_vehicle_health_pagination PASSED [ 55%]
+tests/api/test_vehicle_health.py::TestVehicleHealth::test_get_vehicle_health PASSED [ 55%]
+tests/api/test_vehicle_health.py::TestVehicleHealth::test_get_vehicle_health_not_found PASSED [ 56%]
+tests/api/test_vehicle_health.py::TestVehicleHealth::test_get_vehicle_health_reasons_default_to_empty PASSED [ 56%]
+tests/api/test_vehicle_health.py::TestVehicleHealth::test_get_health_config PASSED [ 56%]
+tests/api/test_vehicles.py::TestVehicles::test_list_vehicles PASSED      [ 56%]
+tests/api/test_vehicles.py::TestVehicles::test_list_vehicles_filter_by_status PASSED [ 57%]
+tests/api/test_vehicles.py::TestVehicles::test_list_vehicles_filter_by_driver PASSED [ 57%]
+tests/api/test_vehicles.py::TestVehicles::test_list_vehicles_filter_by_unknown_driver PASSED [ 57%]
+tests/api/test_vehicles.py::TestVehicles::test_list_vehicles_pagination PASSED [ 57%]
+tests/api/test_vehicles.py::TestVehicles::test_list_vehicles_invalid_pagination PASSED [ 58%]
+tests/api/test_vehicles.py::TestVehicles::test_get_vehicle PASSED        [ 58%]
+tests/api/test_vehicles.py::TestVehicles::test_get_vehicle_not_found PASSED [ 58%]
+tests/api/test_websockets.py::TestWebSockets::test_dashboard_websocket_rejects_unauthenticated PASSED [ 58%]
+tests/api/test_websockets.py::TestWebSockets::test_trips_websocket_rejects_unauthenticated PASSED [ 58%]
+tests/api/test_websockets.py::TestWebSockets::test_alerts_websocket_rejects_unauthenticated PASSED [ 59%]
+tests/api/test_websockets.py::TestWebSockets::test_dashboard_websocket_connects_with_token PASSED [ 59%]
+tests/api/test_websockets.py::TestWebSockets::test_trips_websocket_connects_with_token PASSED [ 59%]
+tests/api/test_websockets.py::TestWebSockets::test_alerts_websocket_connects_with_token PASSED [ 59%]
+tests/api/test_websockets.py::TestWebSockets::test_websocket_stays_open_when_stdout_is_cp1252[dashboard] PASSED [ 60%]
+tests/api/test_websockets.py::TestWebSockets::test_websocket_stays_open_when_stdout_is_cp1252[trips] PASSED [ 60%]
+tests/api/test_websockets.py::TestWebSockets::test_websocket_stays_open_when_stdout_is_cp1252[alerts] PASSED [ 60%]
+tests/api/test_websockets.py::TestWebSockets::test_trips_websocket_releases_db_session_after_auth PASSED [ 60%]
+tests/api/test_websockets.py::TestWebSockets::test_websocket_rejects_invalid_token PASSED [ 61%]
+tests/api/test_websockets.py::TestAlertsLifecycleWiring::test_lifespan_wires_alert_callback_to_alerts_queue FAILED [ 61%]
+tests/api/test_websockets.py::TestTripsStreamMessages::test_worker_serializes_active_snapshot_contract FAILED [ 61%]
+tests/api/test_websockets.py::TestTripsStreamMessages::test_worker_broadcasts_successive_active_updates FAILED [ 61%]
+tests/api/test_websockets.py::TestTripsStreamMessages::test_completed_publish_broadcasts_full_store FAILED [ 62%]
+tests/api/test_websockets.py::TestTripsStreamMessages::test_runtime_active_stream_reaches_websocket FAILED [ 62%]
+tests/integration/test_active_trip_invariant.py::TestActiveTripInvariant::test_in_progress_never_exceeds_vehicles PASSED [ 62%]
+tests/integration/test_alert_concurrency.py::test_persist_alerts_still_works_with_lock PASSED [ 62%]
+tests/integration/test_alert_concurrency.py::test_resolve_stale_trip_alerts_service_level PASSED [ 63%]
+tests/integration/test_alert_concurrency.py::test_concurrent_persist_same_logical_alert_is_serialized PASSED [ 63%]
+tests/integration/test_alert_concurrency.py::test_concurrent_alert_operations_no_deadlock PASSED [ 63%]
+tests/integration/test_alert_concurrency.py::test_alert_status_transitions_preserved PASSED [ 63%]
+tests/integration/test_alert_concurrency.py::test_background_tasks_tracked_drained_and_cancelled PASSED [ 64%]
+tests/integration/test_alert_concurrency.py::test_simulation_stop_drains_background_tasks PASSED [ 64%]
+tests/integration/test_alert_concurrency.py::test_shutdown_cancels_background_tasks PASSED [ 64%]
+tests/integration/test_alert_lifecycle.py::test_upsert_sets_last_triggered_on_insert PASSED [ 64%]
+tests/integration/test_alert_lifecycle.py::test_upsert_updates_last_triggered_on_retrigger PASSED [ 65%]
+tests/integration/test_alert_lifecycle.py::test_resolve_stale_trip_alerts_resolves_old PASSED [ 65%]
+tests/integration/test_alert_lifecycle.py::test_resolve_stale_trip_alerts_keeps_recent PASSED [ 65%]
+tests/integration/test_alert_lifecycle.py::test_resolve_stale_trip_alerts_keeps_non_trip PASSED [ 65%]
+tests/integration/test_alert_lifecycle.py::test_resolve_stale_trip_alerts_keeps_already_resolved PASSED [ 66%]
+tests/integration/test_alert_lifecycle.py::test_resolve_stale_trip_alerts_prefers_last_triggered PASSED [ 66%]
+tests/integration/test_fleet_runtime.py::TestFleetRuntimeSingleVehicle::test_full_runtime_flow PASSED [ 66%]
+tests/integration/test_fleet_runtime.py::TestFleetRuntimeSingleVehicle::test_trip_lifecycle_transitions PASSED [ 66%]
+tests/integration/test_fleet_runtime.py::TestFleetRuntimeSingleVehicle::test_engine_status_transitions PASSED [ 66%]
+tests/integration/test_fleet_runtime.py::TestFleetRuntimeSingleVehicle::test_odometer_never_decreases PASSED [ 67%]
+tests/integration/test_fleet_runtime.py::TestFleetRuntimeSingleVehicle::test_fuel_never_increases PASSED [ 67%]
+tests/integration/test_fleet_runtime.py::TestFleetRuntimeSingleVehicle::test_cannot_tick_completed_trip PASSED [ 67%]
+tests/integration/test_fleet_runtime.py::TestFleetRuntimeTwoVehicles::test_two_vehicles_run_independently PASSED [ 67%]
+tests/integration/test_fleet_runtime.py::TestFleetRuntimeTwoVehicles::test_two_vehicles_speed_profiles_differ PASSED [ 68%]
+tests/integration/test_fleet_runtime.py::TestFleetRuntimeTwoVehicles::test_two_vehicles_different_route_distances PASSED [ 68%]
+tests/integration/test_fleet_runtime.py::TestRuntimeState::test_reset_clears_all_fields PASSED [ 68%]
+tests/integration/test_fleet_runtime.py::TestRuntimeState::test_default_runtime_state PASSED [ 68%]
+tests/integration/test_fleet_runtime.py::TestTelemetrySampleFields::test_sample_fields_are_plausible PASSED [ 69%]
+tests/integration/test_fleet_runtime.py::TestTelemetrySampleFields::test_sample_ids_match_assignment PASSED [ 69%]
+tests/integration/test_fleet_runtime.py::TestEdgeCases::test_very_short_route_completes_quickly PASSED [ 69%]
+tests/integration/test_fleet_runtime.py::TestEdgeCases::test_max_ticks_prevents_infinite_loop PASSED [ 69%]
+tests/integration/test_fleet_runtime.py::TestEdgeCases::test_single_tick_produces_one_sample PASSED [ 70%]
+tests/integration/test_fleet_runtime.py::TestEdgeCases::test_active_runners_decreases_as_trips_complete PASSED [ 70%]
+tests/integration/test_intelligence_consumers.py::TestVehicleHealthFlow::test_telemetry_sample_produces_health_snapshot PASSED [ 70%]
+tests/integration/test_intelligence_consumers.py::TestVehicleHealthFlow::test_consumer_skips_until_analytics_snapshot_exists PASSED [ 70%]
+tests/integration/test_intelligence_consumers.py::TestDriverStatisticsFlow::test_events_and_trip_produce_driver_statistics PASSED [ 71%]
+tests/integration/test_intelligence_consumers.py::TestDriverStatisticsFlow::test_statistics_accumulate_across_trips PASSED [ 71%]
+tests/integration/test_intelligence_consumers.py::TestRuntimeWiring::test_runtime_registers_consumers PASSED [ 71%]
+tests/integration/test_intelligence_consumers.py::TestRuntimeWiring::test_runtime_produces_health_snapshot_via_pipeline PASSED [ 71%]
+tests/integration/test_intelligence_persistence.py::TestIntelligencePersistence::test_intelligence_outputs_are_persisted PASSED [ 72%]
+tests/integration/test_intelligence_persistence.py::TestIntelligencePersistence::test_driver_statistics_reconcile_after_restart PASSED [ 72%]
+tests/integration/test_scenario_assignments.py::test_scenario_assignments_flow_into_launch PASSED [ 72%]
+tests/integration/test_scenario_assignments.py::test_invalid_assignment_service_level_creates_no_scenario PASSED [ 72%]
+tests/integration/test_simulation_controller.py::test_launch_reconfigures_fleet PASSED [ 73%]
+tests/integration/test_simulation_controller.py::test_launch_uses_vehicle_characteristics PASSED [ 73%]
+tests/integration/test_simulation_controller.py::test_reset_restores_default_fleet PASSED [ 73%]
+tests/integration/test_simulation_controller.py::test_running_reflects_task_lifecycle PASSED [ 73%]
+tests/integration/test_simulation_controller.py::test_launch_replaces_active_run PASSED [ 74%]
+tests/integration/test_stale_trip_abort_persistence.py::TestStaleTripAbortPersistence::test_stale_in_progress_trips_are_aborted PASSED [ 74%]
+tests/integration/test_telemetry_brake_percent.py::TestTelemetryBrakePercent::test_brake_pressure_is_persisted_as_percent PASSED [ 74%]
+tests/test_analytics_api.py::test_summary_returns_kpis PASSED            [ 74%]
+tests/test_analytics_api.py::test_summary_range_filter PASSED            [ 75%]
+tests/test_analytics_api.py::test_fleet_trend PASSED                     [ 75%]
+tests/test_analytics_api.py::test_driver_ranking PASSED                  [ 75%]
+tests/test_analytics_api.py::test_driver_trend PASSED                    [ 75%]
+tests/test_analytics_api.py::test_vehicle_analytics PASSED               [ 75%]
+tests/test_analytics_api.py::test_trip_analytics PASSED                  [ 76%]
+tests/test_analytics_api.py::test_trip_analytics_driver_filter PASSED    [ 76%]
+tests/test_analytics_api.py::test_event_breakdown PASSED                 [ 76%]
+tests/test_analytics_api.py::test_event_trend PASSED                     [ 76%]
+tests/test_analytics_api.py::test_safety_distribution PASSED             [ 77%]
+tests/test_analytics_api.py::test_insights PASSED                        [ 77%]
+tests/test_analytics_api.py::test_summary_with_driver_filter PASSED      [ 77%]
+tests/test_analytics_api.py::test_summary_with_vehicle_filter PASSED     [ 77%]
+tests/test_analytics_api.py::test_summary_empty_range PASSED             [ 78%]
+tests/unit/test_active_trip_snapshot.py::test_build_active_trip_snapshot_contract PASSED [ 78%]
+tests/unit/test_active_trip_snapshot.py::test_build_active_trip_snapshot_no_fabricated_values PASSED [ 78%]
+tests/unit/test_active_trip_snapshot.py::test_publish_active_trip_updates_status_guard PASSED [ 78%]
+tests/unit/test_active_trip_snapshot.py::test_publish_active_trip_updates_isolates_failing_vehicle PASSED [ 79%]
+tests/unit/test_active_trip_snapshot.py::test_runtime_active_stream_updates_in_realtime PASSED [ 79%]
+tests/unit/test_active_trip_snapshot.py::test_runtime_active_stream_excludes_completed_trips PASSED [ 79%]
+tests/unit/test_analytics_context.py::TestContextConstruction::test_valid_context_can_be_created PASSED [ 79%]
+tests/unit/test_analytics_context.py::TestContextConstruction::test_context_is_immutable PASSED [ 80%]
+tests/unit/test_analytics_context.py::TestContextConstruction::test_context_with_different_values PASSED [ 80%]
+tests/unit/test_analytics_context.py::TestStoreRegistration::test_first_context_can_be_registered PASSED [ 80%]
+tests/unit/test_analytics_context.py::TestStoreRegistration::test_get_returns_same_context PASSED [ 80%]
+tests/unit/test_analytics_context.py::TestContextReplacement::test_registering_same_vehicle_replaces_context PASSED [ 81%]
+tests/unit/test_analytics_context.py::TestMultipleVehicles::test_contexts_remain_independent PASSED [ 81%]
+tests/unit/test_analytics_context.py::TestMultipleVehicles::test_updating_one_does_not_affect_another PASSED [ 81%]
+tests/unit/test_analytics_context.py::TestGet::test_returns_none_for_unknown_vehicle PASSED [ 81%]
+tests/unit/test_analytics_context.py::TestGet::test_returns_context_for_known_vehicle PASSED [ 82%]
+tests/unit/test_analytics_context.py::TestRemove::test_removes_one_vehicle PASSED [ 82%]
+tests/unit/test_analytics_context.py::TestRemove::test_remove_unknown_is_noop PASSED [ 82%]
+tests/unit/test_analytics_context.py::TestClear::test_removes_all_contexts PASSED [ 82%]
+tests/unit/test_analytics_context.py::TestAllContexts::test_returns_current_contexts PASSED [ 83%]
+tests/unit/test_analytics_context.py::TestAllContexts::test_returns_empty_list_when_empty PASSED [ 83%]
+tests/unit/test_analytics_context.py::TestAllContexts::test_does_not_expose_internal_dictionary PASSED [ 83%]
+tests/unit/test_analytics_context.py::TestLen::test_returns_zero_for_empty_store PASSED [ 83%]
+tests/unit/test_analytics_context.py::TestLen::test_returns_count_of_tracked_vehicles PASSED [ 83%]
+tests/unit/test_analytics_context.py::TestLen::test_len_after_remove PASSED [ 84%]
+tests/unit/test_analytics_context.py::TestLen::test_len_after_clear PASSED [ 84%]
+tests/unit/test_analytics_engine.py::TestEngineConstruction::test_accepts_runtime_store PASSED [ 84%]
+tests/unit/test_analytics_engine.py::TestEngineConstruction::test_runtime_store_is_accessible PASSED [ 84%]
+tests/unit/test_analytics_engine.py::TestConsumeCreatesState::test_first_sample_creates_state PASSED [ 85%]
+tests/unit/test_analytics_engine.py::TestConsumeCreatesState::test_returns_snapshot PASSED [ 85%]
+tests/unit/test_analytics_engine.py::TestConsumeCreatesState::test_requires_registered_context PASSED [ 85%]
+tests/unit/test_analytics_engine.py::TestConsumeUpdatesState::test_second_sample_updates_state PASSED [ 85%]
+tests/unit/test_analytics_engine.py::TestConsumeUpdatesState::test_latest_values_wins PASSED [ 86%]
+tests/unit/test_analytics_engine.py::TestConsumeMultipleVehicles::test_vehicles_remain_independent PASSED [ 86%]
+tests/unit/test_analytics_engine.py::TestConsumeMultipleVehicles::test_updating_one_does_not_affect_another PASSED [ 86%]
+tests/unit/test_analytics_engine.py::TestPipelineIntegration::test_engine_works_as_consumer PASSED [ 86%]
+tests/unit/test_analytics_engine.py::TestPipelineIntegration::test_pipeline_multiple_samples PASSED [ 87%]
+tests/unit/test_driver_statistics_engine.py::TestTripMetricAggregation::test_aggregates_duration_fuel_and_trip_scores PASSED [ 87%]
+tests/unit/test_driver_statistics_engine.py::TestTripMetricAggregation::test_no_fuel_means_no_fabricated_efficiency PASSED [ 87%]
+tests/unit/test_driver_statistics_engine.py::TestTripMetricAggregation::test_unscored_trips_excluded_from_average PASSED [ 87%]
+tests/unit/test_driver_statistics_engine.py::TestTripMetricAggregation::test_high_rpm_count_is_carried_through PASSED [ 88%]
+tests/unit/test_health_reasons.py::test_flatten_none_snapshot_is_empty PASSED [ 88%]
+tests/unit/test_health_reasons.py::test_flatten_snapshot_without_reasons_is_empty PASSED [ 88%]
+tests/unit/test_health_reasons.py::test_flatten_orders_subsystems_canonically PASSED [ 88%]
+tests/unit/test_health_reasons.py::test_flatten_preserves_subsystem_reason_order PASSED [ 89%]
+tests/unit/test_health_reasons.py::test_flatten_deduplicates_exact_repeat_reasons PASSED [ 89%]
+tests/unit/test_health_reasons.py::test_flatten_skips_empty_reason_strings PASSED [ 89%]
+tests/unit/test_health_reasons.py::test_reason_to_dict_matches_websocket_asdict_shape PASSED [ 89%]
+tests/unit/test_health_reasons.py::test_health_config_to_dict_is_json_friendly PASSED [ 90%]
+tests/unit/test_runtime_resilience.py::TestTelemetryPipelineIsolation::test_failing_consumer_does_not_raise_or_starve PASSED [ 90%]
+tests/unit/test_runtime_resilience.py::TestTelemetryPipelineIsolation::test_later_consumers_still_receive_following_samples PASSED [ 90%]
+tests/unit/test_runtime_resilience.py::TestRuntimeSurvivesTickFailures::test_run_survives_consumer_that_raises_on_every_sample PASSED [ 90%]
+tests/unit/test_runtime_resilience.py::TestRuntimeSurvivesTickFailures::test_run_halts_after_repeated_tick_model_failures PASSED [ 91%]
+tests/unit/test_runtime_resilience.py::TestRuntimeCompletionIsolation::test_one_failing_completion_does_not_starve_others PASSED [ 91%]
+tests/unit/test_runtime_stale_trip_abort.py::test_abort_stale_trips_runs_before_trip_creation PASSED [ 91%]
+tests/unit/test_runtime_stale_trip_abort.py::test_run_tolerates_missing_persistence PASSED [ 91%]
+tests/unit/test_runtime_stale_trip_abort.py::test_domain_trip_abort_terminates_without_fabricating_metrics PASSED [ 91%]
+tests/unit/test_runtime_stale_trip_abort.py::test_domain_trip_cannot_abort_after_completion PASSED [ 92%]
+tests/unit/test_runtime_stale_trip_abort.py::test_active_trips_never_exceed_vehicles PASSED [ 92%]
+tests/unit/test_runtime_state_store.py::TestFirstSample::test_creates_state PASSED [ 92%]
+tests/unit/test_runtime_state_store.py::TestFirstSample::test_returns_runtime_analytics_state PASSED [ 92%]
+tests/unit/test_runtime_state_store.py::TestSubsequentSamples::test_second_sample_updates_state PASSED [ 93%]
+tests/unit/test_runtime_state_store.py::TestSubsequentSamples::test_preserves_latest_values PASSED [ 93%]
+tests/unit/test_runtime_state_store.py::TestMultipleVehicles::test_vehicles_remain_independent PASSED [ 93%]
+tests/unit/test_runtime_state_store.py::TestMultipleVehicles::test_updating_one_does_not_affect_another PASSED [ 93%]
+tests/unit/test_runtime_state_store.py::TestGet::test_returns_none_for_unknown_vehicle PASSED [ 94%]
+tests/unit/test_runtime_state_store.py::TestGet::test_returns_state_for_known_vehicle PASSED [ 94%]
+tests/unit/test_runtime_state_store.py::TestRemove::test_removes_one_vehicle PASSED [ 94%]
+tests/unit/test_runtime_state_store.py::TestRemove::test_remove_unknown_is_noop PASSED [ 94%]
+tests/unit/test_runtime_state_store.py::TestClear::test_removes_all_states PASSED [ 95%]
+tests/unit/test_runtime_state_store.py::TestAllStates::test_returns_current_states PASSED [ 95%]
+tests/unit/test_runtime_state_store.py::TestAllStates::test_returns_empty_list_when_empty PASSED [ 95%]
+tests/unit/test_runtime_state_store.py::TestLen::test_returns_zero_for_empty_store PASSED [ 95%]
+tests/unit/test_runtime_state_store.py::TestLen::test_returns_count_of_tracked_vehicles PASSED [ 96%]
+tests/unit/test_runtime_trip_completion.py::test_trip_completion_callback_accepts_five_arguments PASSED [ 96%]
+tests/unit/test_runtime_trip_completion.py::test_run_survives_multiple_trip_completions PASSED [ 96%]
+tests/unit/test_safety_scoring.py::test_clean_trip_scores_perfect PASSED [ 96%]
+tests/unit/test_safety_scoring.py::test_normal_short_trip_is_not_critical PASSED [ 97%]
+tests/unit/test_safety_scoring.py::test_few_events_on_short_trip_stay_outside_critical PASSED [ 97%]
+tests/unit/test_safety_scoring.py::test_genuinely_bad_trip_reaches_critical PASSED [ 97%]
+tests/unit/test_safety_scoring.py::test_zero_distance_with_events_is_zero PASSED [ 97%]
+tests/unit/test_safety_scoring.py::test_score_never_leaves_unit_range PASSED [ 98%]
+tests/unit/test_safety_scoring.py::test_grade_boundaries PASSED          [ 98%]
+tests/unit/test_trip_snapshot_contract.py::TestTripSnapshotContract::test_completed_snapshot_uses_canonical_fields PASSED [ 98%]
+tests/unit/test_trip_snapshot_contract.py::TestTripSnapshotContract::test_snapshot_status_reflects_trip_status PASSED [ 98%]
+tests/unit/test_trip_snapshot_contract.py::TestTripSnapshotContract::test_snapshot_without_trip_defaults_to_completed PASSED [ 99%]
+tests/unit/test_trip_snapshot_contract.py::TestTripSnapshotContract::test_snapshot_maximum_speed_is_observed_peak_not_heuristic PASSED [ 99%]
+tests/unit/test_trip_snapshot_contract.py::TestTripSnapshotContract::test_snapshot_without_trip_reports_zero_maximum_speed PASSED [ 99%]
+tests/unit/test_vehicle_runner_peak_speed.py::test_trip_record_speed_keeps_only_the_peak PASSED [ 99%]
+tests/unit/test_vehicle_runner_peak_speed.py::test_runner_trip_tracks_observed_peak_speed PASSED [100%]
+
+=================================== FAILURES ===================================
+_______________ test_company_roles_and_fleet_access_are_isolated _______________
+
+companies = (<api.test_company_access.AccessApi object at 0x76201cf74c80>, '58bc57ab-33ef-4ece-b954-3721b163b305', 'a48e21c9-4033-4b77-a7c1-4ab6c03c0e7b')
+
+    async def test_company_roles_and_fleet_access_are_isolated(companies):
+        platform, atlas_id, beacon_id = companies
+        atlas = await platform.login_as("Atlas")
+        beacon = await platform.login_as("Beacon")
+        atlas_accounts = f"/access/companies/{atlas_id}/accounts"
+    
+        await atlas.request("GET", "/access/overview", 403)
+        await beacon.request("GET", atlas_accounts, 404)
+        await atlas.request("GET", f"/access/companies/{beacon_id}/vehicles", 404)
+        await atlas.request("GET", "/digital-twin/status", 403)
+        async with db_session_factory() as session:
+            websocket = SimpleNamespace(query_params={"token": atlas.token})
+>           assert await authenticate_ws(websocket, session) is None
+E           assert <backend.db.models.user.User object at 0x76201d38b200> is None
+
+tests/api/test_company_access.py:68: AssertionError
+_ TestAlertsLifecycleWiring.test_lifespan_wires_alert_callback_to_alerts_queue _
+
+self = <api.test_websockets.TestAlertsLifecycleWiring object at 0x76201dc921e0>
+
+    def test_lifespan_wires_alert_callback_to_alerts_queue(self) -> None:
+        async def _scenario() -> None:
+            from backend.api.websocket import alerts as alerts_module
+    
+            manager = _RecordingManager()
+            original_manager = alerts_module.websocket_manager
+            alerts_module.websocket_manager = manager
+    
+            async def _noop() -> None:
+                return None
+    
+            gen = None
+            try:
+                with patch.object(main.runtime, "run", _noop):
+                    # Drain any alert events other tests enqueued into the
+                    # shared module-level queue while no worker was running,
+                    # so this test only observes the event it emits.
+                    while not main.alerts_queue.empty():
+                        with suppress(asyncio.QueueEmpty):
+                            main.alerts_queue.get_nowait()
+    
+                    gen = main.lifespan(main.app)
+                    try:
+                        # Start lifespan. Regression (AttributeError on
+                        # runtime.persistence) surfaces here.
+                        await gen.__aenter__()
+    
+                        # The callback must be registered on the shared
+                        # persistence service instance and point at the
+                        # alerts WebSocket queue.
+                        callback = main.persistence_service._alert_event_callback
+                        assert callback == main.alerts_queue.put_nowait
+                        assert callback.__self__ is main.alerts_queue
+    
+                        # End to end: an emitted alert lifecycle event is
+                        # serialized, queued by the callback, drained by the
+                        # alerts worker and broadcast to connected clients.
+                        alert = FleetAlert(
+                            alert_id="trip_unsafe:v-101",
+                            vehicle_id="v-101",
+                            driver_id="d-7",
+                            trip_id="t-9",
+                            alert_type=AlertType.TRIP,
+                            severity=AlertSeverity.CRITICAL,
+                            message="Harsh braking detected on route",
+                            created_at=datetime.now(timezone.utc),
+                            condition="trip_unsafe",
+                            category=AlertCategory.SAFETY_DRIVING,
+                            evidence={"event_counts": {"harsh_braking": 3}},
+                        )
+                        main.persistence_service._emit_alert_event(
+                            "alert_created",
+                            alert,
+                            stored_alert_id="trip_unsafe:v-101",
+                        )
+    
+                        deadline = time.monotonic() + 1.0
+                        while not manager.messages and time.monotonic() < deadline:
+                            await asyncio.sleep(0.01)
+    
+                        assert len(manager.messages) == 1
+                        event = manager.messages[0]
+                        assert event["type"] == "alert_event"
+                        data = event["data"]
+                        assert data["alert_id"] == "trip_unsafe:v-101"
+                        assert data["condition"] == "trip_unsafe"
+                        assert data["category"] == "safety_driving"
+                        assert data["severity"] == "critical"
+                        assert data["message"] == "Harsh braking detected on route"
+                    finally:
+                        # Drive shutdown (cancels the lifespan's worker and
+                        # runtime tasks). Idempotent if startup failed and
+                        # closed the generator.
+                        if gen is not None:
+                            with suppress(StopAsyncIteration, RuntimeError):
+                                await gen.__aexit__(None, None, None)
+            finally:
+                alerts_module.websocket_manager = original_manager
+    
+>       asyncio.run(_scenario())
+
+tests/api/test_websockets.py:348: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.12/asyncio/runners.py:194: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/asyncio/base_events.py:687: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    async def _scenario() -> None:
+        from backend.api.websocket import alerts as alerts_module
+    
+        manager = _RecordingManager()
+        original_manager = alerts_module.websocket_manager
+        alerts_module.websocket_manager = manager
+    
+        async def _noop() -> None:
+            return None
+    
+        gen = None
+        try:
+            with patch.object(main.runtime, "run", _noop):
+                # Drain any alert events other tests enqueued into the
+                # shared module-level queue while no worker was running,
+                # so this test only observes the event it emits.
+                while not main.alerts_queue.empty():
+                    with suppress(asyncio.QueueEmpty):
+                        main.alerts_queue.get_nowait()
+    
+                gen = main.lifespan(main.app)
+                try:
+                    # Start lifespan. Regression (AttributeError on
+                    # runtime.persistence) surfaces here.
+                    await gen.__aenter__()
+    
+                    # The callback must be registered on the shared
+                    # persistence service instance and point at the
+                    # alerts WebSocket queue.
+                    callback = main.persistence_service._alert_event_callback
+>                   assert callback == main.alerts_queue.put_nowait
+E                   assert put_nowait == put_nowait
+E                    +  where put_nowait = <Queue at 0x76201e59f0b0 maxsize=0>.put_nowait
+E                    +    where <Queue at 0x76201e59f0b0 maxsize=0> = main.alerts_queue
+
+tests/api/test_websockets.py:300: AssertionError
+----------------------------- Captured stdout call -----------------------------
+DriveVitals runtime started
+DriveVitals runtime stopped
+___ TestTripsStreamMessages.test_worker_serializes_active_snapshot_contract ____
+
+self = <api.test_websockets.TestTripsStreamMessages object at 0x76201dc924e0>
+
+    def test_worker_serializes_active_snapshot_contract(self) -> None:
+        async def _scenario():
+            queue = asyncio.Queue()
+            manager = _RecordingManager()
+            original_manager = trips_module.websocket_manager
+            original_queue = trips_module.trips_queue
+            trips_module.websocket_manager = manager
+            trips_module.trips_queue = queue
+            worker = None
+            try:
+                worker = asyncio.create_task(trips_module.trips_worker())
+                await asyncio.sleep(0)
+    
+                started = datetime(2026, 8, 7, 10, 0, tzinfo=timezone.utc)
+                now = started + timedelta(minutes=5)
+                snap = _active_trip_snapshot("T-1", started, now, 3.0, 48.0)
+                queue.put_nowait(_trips_snapshot(now, [snap]))
+                await queue.join()
+            finally:
+                if worker is not None:
+                    worker.cancel()
+                    with suppress(asyncio.CancelledError):
+                        await worker
+                trips_module.websocket_manager = original_manager
+                trips_module.trips_queue = original_queue
+    
+            assert len(manager.messages) == 1
+            message = manager.messages[0]
+            assert message["type"] == "trips_snapshot"
+    
+            data = message["data"]
+            assert data["timestamp"] == now.isoformat()
+            assert data["total_trips"] == 1
+            assert data["average_safety_score"] == 0.0
+            assert data["total_fuel_consumed_liters"] == 0.0
+    
+            trip = data["trips"][0]
+            assert trip["trip_id"] == "T-1"
+            assert trip["status"] == "in_progress"
+            assert trip["started_at"] == started.isoformat()
+            assert trip["completed_at"] is None
+            assert trip["safety_score"] is None
+            assert trip["grade"] is None
+            assert trip["distance_km"] == 3.0
+            assert trip["duration_seconds"] == 300.0
+            assert trip["current_speed_kmh"] == 48.0
+            assert trip["speeding"] is False
+            assert trip["harsh_braking"] is False
+            assert trip["aggressive_throttle"] is False
+            assert trip["high_rpm"] is False
+    
+            # M1 contract: unified field names only, no legacy names.
+            assert "trip_score" not in trip
+            assert "fuel_used_liters" not in trip
+            assert "start_time" not in trip
+            assert "end_time" not in trip
+            assert "brake_pressure" not in trip
+            assert "current_speed_kmh" in trip
+            assert "speeding" in trip
+            assert "harsh_braking" in trip
+            assert "aggressive_throttle" in trip
+            assert "high_rpm" in trip
+    
+>       asyncio.run(_scenario())
+
+tests/api/test_websockets.py:622: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.12/asyncio/runners.py:194: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/asyncio/base_events.py:674: in run_until_complete
+    self.run_forever()
+/usr/lib/python3.12/asyncio/base_events.py:641: in run_forever
+    self._run_once()
+/usr/lib/python3.12/asyncio/base_events.py:1949: in _run_once
+    event_list = self._selector.select(timeout)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <selectors.EpollSelector object at 0x76201d91acc0>, timeout = -1
+
+    def select(self, timeout=None):
+        if timeout is None:
+            timeout = -1
+        elif timeout <= 0:
+            timeout = 0
+        else:
+            # epoll_wait() has a resolution of 1 millisecond, round away
+            # from zero to wait *at least* timeout seconds.
+            timeout = math.ceil(timeout * 1e3) * 1e-3
+    
+        # epoll_wait() expects `maxevents` to be greater than zero;
+        # we want to make sure that `select()` can be called when no
+        # FD is registered.
+        max_ev = max(len(self._fd_to_key), 1)
+    
+        ready = []
+        try:
+>           fd_event_list = self._selector.poll(timeout, max_ev)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: Timeout (>60.0s) from pytest-timeout.
+
+/usr/lib/python3.12/selectors.py:468: Failed
+------------------------------ Captured log call -------------------------------
+ERROR    asyncio:base_events.py:1821 unhandled exception during asyncio.run() shutdown
+task: <Task finished name='Task-4229' coro=<TestTripsStreamMessages.test_worker_serializes_active_snapshot_contract.<locals>._scenario() done, defined at /home/wahad-ahmed/Documents/GitHub/DriveVitals/tests/api/test_websockets.py:560> exception=TypeError('cannot unpack non-iterable TripsSnapshot object')>
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/asyncio/runners.py", line 194, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 674, in run_until_complete
+    self.run_forever()
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 641, in run_forever
+    self._run_once()
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 1949, in _run_once
+    event_list = self._selector.select(timeout)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/selectors.py", line 468, in select
+    fd_event_list = self._selector.poll(timeout, max_ev)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/667348231894/scratchpad/bv/lib/python3.12/site-packages/pytest_timeout.py", line 317, in handler
+    timeout_sigalrm(item, settings)
+  File "/tmp/claude-1000/s/667348231894/scratchpad/bv/lib/python3.12/site-packages/pytest_timeout.py", line 502, in timeout_sigalrm
+    pytest.fail(PYTEST_FAILURE_MESSAGE % settings.timeout)
+  File "/tmp/claude-1000/s/667348231894/scratchpad/bv/lib/python3.12/site-packages/_pytest/outcomes.py", line 162, in __call__
+    raise Failed(msg=reason, pytrace=pytrace)
+Failed: Timeout (>60.0s) from pytest-timeout.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/wahad-ahmed/Documents/GitHub/DriveVitals/tests/api/test_websockets.py", line 576, in _scenario
+    await queue.join()
+  File "/usr/lib/python3.12/asyncio/queues.py", line 215, in join
+    await self._finished.wait()
+  File "/usr/lib/python3.12/asyncio/locks.py", line 212, in wait
+    await fut
+asyncio.exceptions.CancelledError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/wahad-ahmed/Documents/GitHub/DriveVitals/tests/api/test_websockets.py", line 581, in _scenario
+    await worker
+  File "/home/wahad-ahmed/Documents/GitHub/DriveVitals/backend/api/websocket/trips.py", line 80, in trips_worker
+    company_id, trips_snapshot = await (
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: cannot unpack non-iterable TripsSnapshot object
+___ TestTripsStreamMessages.test_worker_broadcasts_successive_active_updates ___
+
+self = <api.test_websockets.TestTripsStreamMessages object at 0x76201dc927e0>
+
+    def test_worker_broadcasts_successive_active_updates(self) -> None:
+        async def _scenario():
+            queue = asyncio.Queue()
+            manager = _RecordingManager()
+            original_manager = trips_module.websocket_manager
+            original_queue = trips_module.trips_queue
+            trips_module.websocket_manager = manager
+            trips_module.trips_queue = queue
+            worker = None
+            try:
+                worker = asyncio.create_task(trips_module.trips_worker())
+                await asyncio.sleep(0)
+    
+                started = datetime(2026, 8, 7, 10, 0, tzinfo=timezone.utc)
+                for i in range(3):
+                    now = started + timedelta(seconds=(i + 1) * 60)
+                    snap = _active_trip_snapshot(
+                        "T-1",
+                        started,
+                        now,
+                        distance_km=2.0 + i * 1.5,
+                        speed_kmh=40.0 + i * 5.0,
+                    )
+                    queue.put_nowait(_trips_snapshot(now, [snap]))
+                await queue.join()
+            finally:
+                if worker is not None:
+                    worker.cancel()
+                    with suppress(asyncio.CancelledError):
+                        await worker
+                trips_module.websocket_manager = original_manager
+                trips_module.trips_queue = original_queue
+    
+            assert len(manager.messages) == 3
+            for message in manager.messages:
+                data = message["data"]
+                assert data["total_trips"] == 1
+                assert [t["trip_id"] for t in data["trips"]] == ["T-1"]
+                assert len({t["trip_id"] for t in data["trips"]}) == 1
+    
+            distances = [
+                message["data"]["trips"][0]["distance_km"]
+                for message in manager.messages
+            ]
+            durations = [
+                message["data"]["trips"][0]["duration_seconds"]
+                for message in manager.messages
+            ]
+            speeds = [
+                message["data"]["trips"][0]["current_speed_kmh"]
+                for message in manager.messages
+            ]
+            assert distances == [2.0, 3.5, 5.0]
+            assert durations == [60.0, 120.0, 180.0]
+            assert speeds == [40.0, 45.0, 50.0]
+    
+>       asyncio.run(_scenario())
+
+tests/api/test_websockets.py:680: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.12/asyncio/runners.py:194: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/asyncio/base_events.py:674: in run_until_complete
+    self.run_forever()
+/usr/lib/python3.12/asyncio/base_events.py:641: in run_forever
+    self._run_once()
+/usr/lib/python3.12/asyncio/base_events.py:1949: in _run_once
+    event_list = self._selector.select(timeout)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <selectors.EpollSelector object at 0x76201d7eb0e0>, timeout = -1
+
+    def select(self, timeout=None):
+        if timeout is None:
+            timeout = -1
+        elif timeout <= 0:
+            timeout = 0
+        else:
+            # epoll_wait() has a resolution of 1 millisecond, round away
+            # from zero to wait *at least* timeout seconds.
+            timeout = math.ceil(timeout * 1e3) * 1e-3
+    
+        # epoll_wait() expects `maxevents` to be greater than zero;
+        # we want to make sure that `select()` can be called when no
+        # FD is registered.
+        max_ev = max(len(self._fd_to_key), 1)
+    
+        ready = []
+        try:
+>           fd_event_list = self._selector.poll(timeout, max_ev)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: Timeout (>60.0s) from pytest-timeout.
+
+/usr/lib/python3.12/selectors.py:468: Failed
+------------------------------ Captured log call -------------------------------
+ERROR    asyncio:base_events.py:1821 unhandled exception during asyncio.run() shutdown
+task: <Task finished name='Task-4233' coro=<TestTripsStreamMessages.test_worker_broadcasts_successive_active_updates.<locals>._scenario() done, defined at /home/wahad-ahmed/Documents/GitHub/DriveVitals/tests/api/test_websockets.py:625> exception=TypeError('cannot unpack non-iterable TripsSnapshot object')>
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/asyncio/runners.py", line 194, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 674, in run_until_complete
+    self.run_forever()
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 641, in run_forever
+    self._run_once()
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 1949, in _run_once
+    event_list = self._selector.select(timeout)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/selectors.py", line 468, in select
+    fd_event_list = self._selector.poll(timeout, max_ev)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/667348231894/scratchpad/bv/lib/python3.12/site-packages/pytest_timeout.py", line 317, in handler
+    timeout_sigalrm(item, settings)
+  File "/tmp/claude-1000/s/667348231894/scratchpad/bv/lib/python3.12/site-packages/pytest_timeout.py", line 502, in timeout_sigalrm
+    pytest.fail(PYTEST_FAILURE_MESSAGE % settings.timeout)
+  File "/tmp/claude-1000/s/667348231894/scratchpad/bv/lib/python3.12/site-packages/_pytest/outcomes.py", line 162, in __call__
+    raise Failed(msg=reason, pytrace=pytrace)
+Failed: Timeout (>60.0s) from pytest-timeout.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/wahad-ahmed/Documents/GitHub/DriveVitals/tests/api/test_websockets.py", line 648, in _scenario
+    await queue.join()
+  File "/usr/lib/python3.12/asyncio/queues.py", line 215, in join
+    await self._finished.wait()
+  File "/usr/lib/python3.12/asyncio/locks.py", line 212, in wait
+    await fut
+asyncio.exceptions.CancelledError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/wahad-ahmed/Documents/GitHub/DriveVitals/tests/api/test_websockets.py", line 653, in _scenario
+    await worker
+  File "/home/wahad-ahmed/Documents/GitHub/DriveVitals/backend/api/websocket/trips.py", line 80, in trips_worker
+    company_id, trips_snapshot = await (
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: cannot unpack non-iterable TripsSnapshot object
+_____ TestTripsStreamMessages.test_completed_publish_broadcasts_full_store _____
+
+self = <api.test_websockets.TestTripsStreamMessages object at 0x76201dc6bb30>
+
+    def test_completed_publish_broadcasts_full_store(self) -> None:
+        async def _scenario():
+            queue = asyncio.Queue()
+            manager = _RecordingManager()
+            store = TripStore()
+            publisher = TripSnapshotPublisher(
+                queue=queue,
+                builder=TripBuilder(),
+                store=store,
+            )
+            original_manager = trips_module.websocket_manager
+            original_queue = trips_module.trips_queue
+            trips_module.websocket_manager = manager
+            trips_module.trips_queue = queue
+            worker = None
+            try:
+                worker = asyncio.create_task(trips_module.trips_worker())
+                await asyncio.sleep(0)
+    
+                started = datetime(2026, 8, 7, 10, 0, tzinfo=timezone.utc)
+                completed_at = started + timedelta(minutes=10)
+                trip = Trip(
+                    trip_id="T-1",
+                    vehicle_id="V-1",
+                    driver_id="D-1",
+                    route_id="R-1",
+                    status=TripStatus.COMPLETED,
+                    started_at=started,
+                    completed_at=completed_at,
+                    distance_travelled_km=5.0,
+                    fuel_used_liters=1.5,
+                )
+                context = _make_context("V-1", "D-1", "T-1", "R-1")
+                runtime_state = _make_runtime_state(
+                    "V-1", "D-1", "T-1", completed_at
+                )
+                summary = _make_summary("V-1", "D-1", "T-1", 5.0)
+    
+                publisher.publish(summary, context, runtime_state, [], trip)
+                await queue.join()
+            finally:
+                if worker is not None:
+                    worker.cancel()
+                    with suppress(asyncio.CancelledError):
+                        await worker
+                trips_module.websocket_manager = original_manager
+                trips_module.trips_queue = original_queue
+    
+            assert len(store) == 1
+            assert len(manager.messages) == 1
+            data = manager.messages[0]["data"]
+            assert data["total_trips"] == 1
+    
+            trip_data = data["trips"][0]
+            assert trip_data["trip_id"] == "T-1"
+            assert trip_data["status"] == "completed"
+            assert trip_data["started_at"] == started.isoformat()
+            assert trip_data["completed_at"] == completed_at.isoformat()
+            assert trip_data["safety_score"] is not None
+            assert trip_data["grade"] in {"A", "B", "C", "D", "F"}
+            assert trip_data["distance_km"] == 5.0
+            assert trip_data["fuel_consumed_liters"] == 1.5
+            assert data["average_safety_score"] == trip_data["safety_score"]
+            assert data["total_fuel_consumed_liters"] == 1.5
+    
+>       asyncio.run(_scenario())
+
+tests/api/test_websockets.py:747: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.12/asyncio/runners.py:194: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/asyncio/base_events.py:674: in run_until_complete
+    self.run_forever()
+/usr/lib/python3.12/asyncio/base_events.py:641: in run_forever
+    self._run_once()
+/usr/lib/python3.12/asyncio/base_events.py:1949: in _run_once
+    event_list = self._selector.select(timeout)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <selectors.EpollSelector object at 0x76201d713620>, timeout = -1
+
+    def select(self, timeout=None):
+        if timeout is None:
+            timeout = -1
+        elif timeout <= 0:
+            timeout = 0
+        else:
+            # epoll_wait() has a resolution of 1 millisecond, round away
+            # from zero to wait *at least* timeout seconds.
+            timeout = math.ceil(timeout * 1e3) * 1e-3
+    
+        # epoll_wait() expects `maxevents` to be greater than zero;
+        # we want to make sure that `select()` can be called when no
+        # FD is registered.
+        max_ev = max(len(self._fd_to_key), 1)
+    
+        ready = []
+        try:
+>           fd_event_list = self._selector.poll(timeout, max_ev)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: Timeout (>60.0s) from pytest-timeout.
+
+/usr/lib/python3.12/selectors.py:468: Failed
+------------------------------ Captured log call -------------------------------
+ERROR    asyncio:base_events.py:1821 unhandled exception during asyncio.run() shutdown
+task: <Task finished name='Task-4237' coro=<TestTripsStreamMessages.test_completed_publish_broadcasts_full_store.<locals>._scenario() done, defined at /home/wahad-ahmed/Documents/GitHub/DriveVitals/tests/api/test_websockets.py:683> exception=TypeError('cannot unpack non-iterable TripsSnapshot object')>
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/asyncio/runners.py", line 194, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 674, in run_until_complete
+    self.run_forever()
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 641, in run_forever
+    self._run_once()
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 1949, in _run_once
+    event_list = self._selector.select(timeout)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/selectors.py", line 468, in select
+    fd_event_list = self._selector.poll(timeout, max_ev)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/667348231894/scratchpad/bv/lib/python3.12/site-packages/pytest_timeout.py", line 317, in handler
+    timeout_sigalrm(item, settings)
+  File "/tmp/claude-1000/s/667348231894/scratchpad/bv/lib/python3.12/site-packages/pytest_timeout.py", line 502, in timeout_sigalrm
+    pytest.fail(PYTEST_FAILURE_MESSAGE % settings.timeout)
+  File "/tmp/claude-1000/s/667348231894/scratchpad/bv/lib/python3.12/site-packages/_pytest/outcomes.py", line 162, in __call__
+    raise Failed(msg=reason, pytrace=pytrace)
+Failed: Timeout (>60.0s) from pytest-timeout.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/wahad-ahmed/Documents/GitHub/DriveVitals/tests/api/test_websockets.py", line 721, in _scenario
+    await queue.join()
+  File "/usr/lib/python3.12/asyncio/queues.py", line 215, in join
+    await self._finished.wait()
+  File "/usr/lib/python3.12/asyncio/locks.py", line 212, in wait
+    await fut
+asyncio.exceptions.CancelledError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/wahad-ahmed/Documents/GitHub/DriveVitals/tests/api/test_websockets.py", line 726, in _scenario
+    await worker
+  File "/home/wahad-ahmed/Documents/GitHub/DriveVitals/backend/api/websocket/trips.py", line 80, in trips_worker
+    company_id, trips_snapshot = await (
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: cannot unpack non-iterable TripsSnapshot object
+_____ TestTripsStreamMessages.test_runtime_active_stream_reaches_websocket _____
+
+self = <api.test_websockets.TestTripsStreamMessages object at 0x76201de53170>
+
+    def test_runtime_active_stream_reaches_websocket(self) -> None:
+        """End to end: runtime tick -> publisher -> trips worker -> broadcast.
+    
+        Uses three long routes so no trip completes, keeping the active
+        stream stable while three per-tick batches are asserted.
+        """
+    
+        async def _scenario():
+            queue = asyncio.Queue()
+            manager = _RecordingManager()
+            original_manager = trips_module.websocket_manager
+            original_queue = trips_module.trips_queue
+            trips_module.websocket_manager = manager
+            trips_module.trips_queue = queue
+            worker = None
+            try:
+                runtime = DriveVitalsRuntime(
+                    tick_seconds=1.0,
+                    persistence_service=_StubPersistence(),
+                )
+                specs = [
+                    ("V-1", "D-1", "R-1", "T-1", 90.0, 50.0),
+                    ("V-2", "D-2", "R-2", "T-2", 80.0, 50.0),
+                    ("V-3", "D-3", "R-3", "T-3", 70.0, 50.0),
+                ]
+                for vid, did, rid, tid, _fuel, _distance in specs:
+                    runtime._context_store.register(
+                        _make_context(vid, did, tid, rid)
+                    )
+                fleet, trips = _build_fleet(specs)
+                runtime._fleet = fleet
+    
+                publisher = TripSnapshotPublisher(
+                    queue=queue,
+                    builder=SimpleNamespace(),
+                    store=SimpleNamespace(),
+                )
+                ticks = {"n": 0}
+    
+                def on_update(snapshots, now):
+                    publisher.publish_active(snapshots, now)
+                    ticks["n"] += 1
+                    if ticks["n"] >= 3:
+                        runtime.stop()
+    
+                runtime.set_trip_update_callback(on_update)
+    
+                worker = asyncio.create_task(trips_module.trips_worker())
+                await asyncio.sleep(0)
+    
+                with _FastSleep():
+                    await runtime.run()
+    
+                await queue.join()
+            finally:
+                if worker is not None:
+                    worker.cancel()
+                    with suppress(asyncio.CancelledError):
+                        await worker
+                trips_module.websocket_manager = original_manager
+                trips_module.trips_queue = original_queue
+                await _drain_pending_tasks()
+    
+            messages = manager.messages
+            assert len(messages) >= 3
+    
+            for message in messages:
+                assert message["type"] == "trips_snapshot"
+                data = message["data"]
+                assert data["total_trips"] == len(data["trips"])
+                trip_ids = [t["trip_id"] for t in data["trips"]]
+                assert len(trip_ids) == len(set(trip_ids))
+                assert len(trip_ids) <= 3
+                for t in data["trips"]:
+                    assert t["status"] == "in_progress"
+                    assert t["completed_at"] is None
+                    assert t["safety_score"] is None
+                    assert t["grade"] is None
+                    assert t["started_at"] is not None
+                    assert t["current_speed_kmh"] is not None
+                    assert t["current_speed_kmh"] >= 0.0
+    
+            # A recurring trip grows across successive active batches.
+            first_trip_id = messages[0]["data"]["trips"][0]["trip_id"]
+            distances = [
+                t["distance_km"]
+                for message in messages
+                for t in message["data"]["trips"]
+                if t["trip_id"] == first_trip_id
+            ]
+            assert len(distances) >= 3
+            assert distances[0] < distances[-1]
+            assert all(
+                distances[i] < distances[i + 1]
+                for i in range(len(distances) - 1)
+            )
+    
+>       asyncio.run(_scenario())
+
+tests/api/test_websockets.py:846: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.12/asyncio/runners.py:194: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/asyncio/base_events.py:674: in run_until_complete
+    self.run_forever()
+/usr/lib/python3.12/asyncio/base_events.py:641: in run_forever
+    self._run_once()
+/usr/lib/python3.12/asyncio/base_events.py:1949: in _run_once
+    event_list = self._selector.select(timeout)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <selectors.EpollSelector object at 0x76201c4a1160>, timeout = -1
+
+    def select(self, timeout=None):
+        if timeout is None:
+            timeout = -1
+        elif timeout <= 0:
+            timeout = 0
+        else:
+            # epoll_wait() has a resolution of 1 millisecond, round away
+            # from zero to wait *at least* timeout seconds.
+            timeout = math.ceil(timeout * 1e3) * 1e-3
+    
+        # epoll_wait() expects `maxevents` to be greater than zero;
+        # we want to make sure that `select()` can be called when no
+        # FD is registered.
+        max_ev = max(len(self._fd_to_key), 1)
+    
+        ready = []
+        try:
+>           fd_event_list = self._selector.poll(timeout, max_ev)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: Timeout (>60.0s) from pytest-timeout.
+
+/usr/lib/python3.12/selectors.py:468: Failed
+------------------------------ Captured log call -------------------------------
+ERROR    backend.application.runtime:runtime.py:866 Driver statistics reconcile failed at startup
+Traceback (most recent call last):
+  File "/home/wahad-ahmed/Documents/GitHub/DriveVitals/backend/application/runtime.py", line 862, in run
+    await self._driver_statistics_reconciler.reconcile(
+  File "/home/wahad-ahmed/Documents/GitHub/DriveVitals/backend/application/driver_statistics_reconciler.py", line 110, in reconcile
+    async with session_factory() as session:
+TypeError: 'coroutine' object does not support the asynchronous context manager protocol
+ERROR    asyncio:base_events.py:1821 unhandled exception during asyncio.run() shutdown
+task: <Task finished name='Task-4241' coro=<TestTripsStreamMessages.test_runtime_active_stream_reaches_websocket.<locals>._scenario() done, defined at /home/wahad-ahmed/Documents/GitHub/DriveVitals/tests/api/test_websockets.py:756> exception=TypeError('cannot unpack non-iterable TripsSnapshot object')>
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/asyncio/runners.py", line 194, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 674, in run_until_complete
+    self.run_forever()
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 641, in run_forever
+    self._run_once()
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 1949, in _run_once
+    event_list = self._selector.select(timeout)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/selectors.py", line 468, in select
+    fd_event_list = self._selector.poll(timeout, max_ev)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1000/s/667348231894/scratchpad/bv/lib/python3.12/site-packages/pytest_timeout.py", line 317, in handler
+    timeout_sigalrm(item, settings)
+  File "/tmp/claude-1000/s/667348231894/scratchpad/bv/lib/python3.12/site-packages/pytest_timeout.py", line 502, in timeout_sigalrm
+    pytest.fail(PYTEST_FAILURE_MESSAGE % settings.timeout)
+  File "/tmp/claude-1000/s/667348231894/scratchpad/bv/lib/python3.12/site-packages/_pytest/outcomes.py", line 162, in __call__
+    raise Failed(msg=reason, pytrace=pytrace)
+Failed: Timeout (>60.0s) from pytest-timeout.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/wahad-ahmed/Documents/GitHub/DriveVitals/tests/api/test_websockets.py", line 802, in _scenario
+    await queue.join()
+  File "/usr/lib/python3.12/asyncio/queues.py", line 215, in join
+    await self._finished.wait()
+  File "/usr/lib/python3.12/asyncio/locks.py", line 212, in wait
+    await fut
+asyncio.exceptions.CancelledError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/wahad-ahmed/Documents/GitHub/DriveVitals/tests/api/test_websockets.py", line 807, in _scenario
+    await worker
+  File "/home/wahad-ahmed/Documents/GitHub/DriveVitals/backend/api/websocket/trips.py", line 80, in trips_worker
+    company_id, trips_snapshot = await (
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: cannot unpack non-iterable TripsSnapshot object
+=============================== warnings summary ===============================
+../../../../../tmp/claude-1000/s/667348231894/scratchpad/bv/lib/python3.12/site-packages/sqlalchemy/ext/asyncio/session.py:1743
+../../../../../tmp/claude-1000/s/667348231894/scratchpad/bv/lib/python3.12/site-packages/sqlalchemy/ext/asyncio/session.py:1743
+../../../../../tmp/claude-1000/s/667348231894/scratchpad/bv/lib/python3.12/site-packages/sqlalchemy/ext/asyncio/session.py:1743
+  /tmp/claude-1000/s/667348231894/scratchpad/bv/lib/python3.12/site-packages/sqlalchemy/ext/asyncio/session.py:1743: PytestCollectionWarning: cannot collect 'test_session_factory' because it is not a function.
+    def __call__(self, **local_kw: Any) -> _AS:
+
+tests/api/test_websockets.py:11
+  /home/wahad-ahmed/Documents/GitHub/DriveVitals/tests/api/test_websockets.py:11: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient, WebSocketDisconnect
+
+../../../../../tmp/claude-1000/s/667348231894/scratchpad/bv/lib/python3.12/site-packages/starlette/testclient.py:53
+  /tmp/claude-1000/s/667348231894/scratchpad/bv/lib/python3.12/site-packages/starlette/testclient.py:53: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+tests/api/test_websockets.py::TestTripsStreamMessages::test_runtime_active_stream_reaches_websocket
+tests/unit/test_active_trip_snapshot.py::test_runtime_active_stream_updates_in_realtime
+tests/unit/test_active_trip_snapshot.py::test_runtime_active_stream_excludes_completed_trips
+tests/unit/test_runtime_resilience.py::TestRuntimeSurvivesTickFailures::test_run_survives_consumer_that_raises_on_every_sample
+tests/unit/test_runtime_resilience.py::TestRuntimeCompletionIsolation::test_one_failing_completion_does_not_starve_others
+tests/unit/test_runtime_trip_completion.py::test_trip_completion_callback_accepts_five_arguments
+tests/unit/test_runtime_trip_completion.py::test_run_survives_multiple_trip_completions
+  /home/wahad-ahmed/Documents/GitHub/DriveVitals/backend/application/driver_statistics_reconciler.py:110: RuntimeWarning: coroutine '_StubPersistence._noop' was never awaited
+    async with session_factory() as session:
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_runtime_stale_trip_abort.py::test_abort_stale_trips_runs_before_trip_creation
+tests/unit/test_runtime_stale_trip_abort.py::test_active_trips_never_exceed_vehicles
+  /home/wahad-ahmed/Documents/GitHub/DriveVitals/backend/application/driver_statistics_reconciler.py:110: RuntimeWarning: coroutine '_RecordingPersistence._noop' was never awaited
+    async with session_factory() as session:
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================= slowest 10 durations =============================
+60.02s call     tests/api/test_websockets.py::TestTripsStreamMessages::test_worker_serializes_active_snapshot_contract
+60.01s call     tests/api/test_websockets.py::TestTripsStreamMessages::test_runtime_active_stream_reaches_websocket
+60.01s call     tests/api/test_websockets.py::TestTripsStreamMessages::test_completed_publish_broadcasts_full_store
+60.01s call     tests/api/test_websockets.py::TestTripsStreamMessages::test_worker_broadcasts_successive_active_updates
+4.12s call     tests/integration/test_active_trip_invariant.py::TestActiveTripInvariant::test_in_progress_never_exceeds_vehicles
+2.50s call     tests/api/test_digital_twin.py::test_create_scenario_invalid_assignment_id_creates_nothing
+2.23s call     tests/api/test_digital_twin.py::test_create_scenario_with_comma_separated_assignment_ids
+2.10s call     tests/api/test_digital_twin.py::test_create_scenario_with_repeated_assignment_ids
+2.01s setup    tests/api/test_company_access.py::test_company_roles_and_fleet_access_are_isolated
+1.77s setup    tests/api/test_company_live_fleets.py::test_company_vehicles_stream_live_into_their_own_fleet
+=========================== short test summary info ============================
+FAILED tests/api/test_company_access.py::test_company_roles_and_fleet_access_are_isolated
+FAILED tests/api/test_websockets.py::TestAlertsLifecycleWiring::test_lifespan_wires_alert_callback_to_alerts_queue
+FAILED tests/api/test_websockets.py::TestTripsStreamMessages::test_worker_serializes_active_snapshot_contract
+FAILED tests/api/test_websockets.py::TestTripsStreamMessages::test_worker_broadcasts_successive_active_updates
+FAILED tests/api/test_websockets.py::TestTripsStreamMessages::test_completed_publish_broadcasts_full_store
+FAILED tests/api/test_websockets.py::TestTripsStreamMessages::test_runtime_active_stream_reaches_websocket
+============ 6 failed, 406 passed, 14 warnings in 542.90s (0:09:02) ============

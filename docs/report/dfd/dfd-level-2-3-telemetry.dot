@@ -1,0 +1,18 @@
+digraph G { rankdir=TB; bgcolor=white; pad=0.4; nodesep=0.35; ranksep=0.55; splines=spline;
+ fontname="Helvetica";
+ node [fontname="Helvetica"]; edge [fontname="Helvetica", fontsize=11, color="#34506b", penwidth=1.6, arrowsize=1.0, labeldistance=2];
+P2 [shape=none, margin=0, label=<<TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" STYLE="ROUNDED" BGCOLOR="#eeeeee"><TR><TD BORDER="0" SIDES="B" ALIGN="CENTER"><B>2.0</B></TD></TR><HR/><TR><TD>Configure Fleet<BR/>and Simulation</TD></TR></TABLE>>, fontname="Helvetica", fontsize=14];
+P4 [shape=none, margin=0, label=<<TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" STYLE="ROUNDED" BGCOLOR="#eeeeee"><TR><TD BORDER="0" SIDES="B" ALIGN="CENTER"><B>4.0</B></TD></TR><HR/><TR><TD>Analyse Telemetry</TD></TR></TABLE>>, fontname="Helvetica", fontsize=14];
+P5 [shape=none, margin=0, label=<<TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" STYLE="ROUNDED" BGCOLOR="#eeeeee"><TR><TD BORDER="0" SIDES="B" ALIGN="CENTER"><B>5.0</B></TD></TR><HR/><TR><TD>Store and Retrieve</TD></TR></TABLE>>, fontname="Helvetica", fontsize=14];
+A [shape=none, margin=0, label=<<TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" STYLE="ROUNDED" BGCOLOR="#eaf2fb"><TR><TD BORDER="0" SIDES="B" ALIGN="CENTER"><B>3.1</B></TD></TR><HR/><TR><TD>Build vehicle<BR/>runners</TD></TR></TABLE>>, fontname="Helvetica", fontsize=14];
+B [shape=none, margin=0, label=<<TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" STYLE="ROUNDED" BGCOLOR="#eaf2fb"><TR><TD BORDER="0" SIDES="B" ALIGN="CENTER"><B>3.2</B></TD></TR><HR/><TR><TD>Generate seeded<BR/>OBD-II sample</TD></TR></TABLE>>, fontname="Helvetica", fontsize=14];
+C [shape=none, margin=0, label=<<TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" STYLE="ROUNDED" BGCOLOR="#eaf2fb"><TR><TD BORDER="0" SIDES="B" ALIGN="CENTER"><B>3.3</B></TD></TR><HR/><TR><TD>Update trip state<BR/>(odometer, fuel)</TD></TR></TABLE>>, fontname="Helvetica", fontsize=14];
+E [shape=none, margin=0, label=<<TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" STYLE="ROUNDED" BGCOLOR="#eaf2fb"><TR><TD BORDER="0" SIDES="B" ALIGN="CENTER"><B>3.4</B></TD></TR><HR/><TR><TD>Publish to<BR/>telemetry pipeline</TD></TR></TABLE>>, fontname="Helvetica", fontsize=14];
+P2 -> A [label=<Run command, seed,<BR/>fleet assignments>];
+A -> B [label=<Vehicle parameters,<BR/>driver profile, seed>];
+B -> C [dir=both, label=<→ Sample<BR/>← Next-step state>];
+B -> E [label=<Telemetry sample>];
+C -> E [label=<Trip start / complete<BR/>events>];
+E -> P4 [label=<Telemetry sample>];
+E -> P5 [label=<Samples, trip events>];
+}

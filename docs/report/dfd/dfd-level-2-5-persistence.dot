@@ -1,0 +1,24 @@
+digraph G { rankdir=TB; bgcolor=white; pad=0.4; nodesep=0.35; ranksep=0.55; splines=spline;
+ fontname="Helvetica";
+ node [fontname="Helvetica"]; edge [fontname="Helvetica", fontsize=11, color="#34506b", penwidth=1.6, arrowsize=1.0, labeldistance=2];
+P3 [shape=none, margin=0, label=<<TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" STYLE="ROUNDED" BGCOLOR="#eeeeee"><TR><TD BORDER="0" SIDES="B" ALIGN="CENTER"><B>3.0</B></TD></TR><HR/><TR><TD>Generate Telemetry</TD></TR></TABLE>>, fontname="Helvetica", fontsize=14];
+P4 [shape=none, margin=0, label=<<TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" STYLE="ROUNDED" BGCOLOR="#eeeeee"><TR><TD BORDER="0" SIDES="B" ALIGN="CENTER"><B>4.0</B></TD></TR><HR/><TR><TD>Analyse Telemetry</TD></TR></TABLE>>, fontname="Helvetica", fontsize=14];
+P6 [shape=none, margin=0, label=<<TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" STYLE="ROUNDED" BGCOLOR="#eeeeee"><TR><TD BORDER="0" SIDES="B" ALIGN="CENTER"><B>6.0</B></TD></TR><HR/><TR><TD>Deliver Data</TD></TR></TABLE>>, fontname="Helvetica", fontsize=14];
+D3 [shape=none, margin=0, label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" BGCOLOR="#e8f5e9"><TR><TD SIDES="LTB" BORDER="2"><B>D3</B></TD><TD SIDES="TB" BORDER="2">Telemetry, Trips, Alerts,<BR/>Health, Maintenance</TD></TR></TABLE>>, fontname="Helvetica", fontsize=14];
+A [shape=none, margin=0, label=<<TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" STYLE="ROUNDED" BGCOLOR="#eaf2fb"><TR><TD BORDER="0" SIDES="B" ALIGN="CENTER"><B>5.1</B></TD></TR><HR/><TR><TD>Persist telemetry<BR/>and trips</TD></TR></TABLE>>, fontname="Helvetica", fontsize=14];
+B [shape=none, margin=0, label=<<TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" STYLE="ROUNDED" BGCOLOR="#eaf2fb"><TR><TD BORDER="0" SIDES="B" ALIGN="CENTER"><B>5.2</B></TD></TR><HR/><TR><TD>Persist analytics<BR/>records</TD></TR></TABLE>>, fontname="Helvetica", fontsize=14];
+C [shape=none, margin=0, label=<<TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" STYLE="ROUNDED" BGCOLOR="#eaf2fb"><TR><TD BORDER="0" SIDES="B" ALIGN="CENTER"><B>5.3</B></TD></TR><HR/><TR><TD>Persist alert<BR/>lifecycle</TD></TR></TABLE>>, fontname="Helvetica", fontsize=14];
+U [shape=none, margin=0, label=<<TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" STYLE="ROUNDED" BGCOLOR="#eaf2fb"><TR><TD BORDER="0" SIDES="B" ALIGN="CENTER"><B>5.4</B></TD></TR><HR/><TR><TD>Apply operator<BR/>updates</TD></TR></TABLE>>, fontname="Helvetica", fontsize=14];
+Q [shape=none, margin=0, label=<<TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" STYLE="ROUNDED" BGCOLOR="#eaf2fb"><TR><TD BORDER="0" SIDES="B" ALIGN="CENTER"><B>5.5</B></TD></TR><HR/><TR><TD>Retrieve records<BR/>for queries</TD></TR></TABLE>>, fontname="Helvetica", fontsize=14];
+P3 -> A [label=<Samples, trip events>];
+P4 -> B [label=<Events, health, scores,<BR/>maintenance>];
+P4 -> C [label=<New / resolved alerts>];
+A -> D3 [label=<Telemetry, trip rows>];
+B -> D3 [label=<Analytics rows>];
+C -> D3 [label=<Alert rows (write lock)>];
+P6 -> U [label=<Acknowledge, resolve,<BR/>complete, delete>];
+U -> D3 [label=<Status changes>];
+D3 -> Q [label=<Stored records>];
+P6 -> Q [dir=both, label=<→ Query request<BR/>← Query results>];
+C -> P6 [label=<Alert events>];
+}

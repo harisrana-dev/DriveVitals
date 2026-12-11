@@ -1,0 +1,127 @@
+[
+ [
+  "EV-01 login wrong password",
+  401,
+  "401 INVALID_CREDENTIALS"
+ ],
+ [
+  "EV-02 login unknown email (same error, no enumeration)",
+  401,
+  "401 INVALID_CREDENTIALS"
+ ],
+ [
+  "EV-03 /auth/me without token",
+  401,
+  401
+ ],
+ [
+  "EV-04 /auth/me with valid token (admin)",
+  200,
+  "admin"
+ ],
+ [
+  "EV-05 viewer lists vehicles",
+  200,
+  200
+ ],
+ [
+  "EV-06 viewer POST /vehicles",
+  403,
+  403
+ ],
+ [
+  "EV-07 anonymous POST /vehicles",
+  401,
+  401
+ ],
+ [
+  "EV-08 operator GET /settings",
+  403,
+  403
+ ],
+ [
+  "EV-09 admin GET /settings",
+  200,
+  200
+ ],
+ [
+  "EV-10 viewer POST digital-twin/reset",
+  403,
+  403
+ ],
+ [
+  "EV-11 duplicate registration number (first / second)",
+  "201 / 409",
+  "201 / 409"
+ ],
+ [
+  "EV-12 operator creates account (admin-only management)",
+  403,
+  403
+ ],
+ [
+  "EV-13 company admin reads another company",
+  404,
+  404
+ ],
+ [
+  "EV-14 company admin creates company (super-admin only)",
+  403,
+  403
+ ],
+ [
+  "EV-15 super admin overview",
+  200,
+  200
+ ],
+ [
+  "EV-16 truck account reads assigned vehicle",
+  200,
+  200
+ ],
+ [
+  "EV-17 truck account lists fleet vehicles",
+  403,
+  403
+ ],
+ [
+  "EV-18 vehicles visible: demo company / Lahore company",
+  "7 / 3",
+  "7 / 3"
+ ],
+ [
+  "EV-19 /ws/dashboard without token",
+  "4401 close",
+  "InvalidStatus: server rejected WebSocket connection: HTTP 403"
+ ],
+ [
+  "EV-20 /ws/dashboard with invalid token",
+  "4401 close",
+  "InvalidStatus: server rejected WebSocket connection: HTTP 403"
+ ],
+ [
+  "EV-21 /ws/dashboard viewer token",
+  "open + snapshot",
+  "open, first message: dashboard_snapshot"
+ ],
+ [
+  "EV-22 /ws/dashboard truck token",
+  "rejected",
+  "InvalidStatus: server rejected WebSocket connection: HTTP 403"
+ ],
+ [
+  "EV-23 Lahore dashboard socket vehicle ids (no demo V-1xx)",
+  "only LL vehicles",
+  "3 ids; any V-10x: False"
+ ],
+ [
+  "EV-24 Demo dashboard socket vehicle ids",
+  "6 demo vehicles",
+  "6 ids: ['V-101', 'V-102', 'V-103', 'V-104', 'V-105', 'V-106']"
+ ],
+ [
+  "EV-25 token after logout",
+  "401",
+  401
+ ]
+]

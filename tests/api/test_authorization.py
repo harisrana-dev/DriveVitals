@@ -14,12 +14,12 @@ class TestMutationAuthorization:
     @pytest.mark.parametrize("method,path,body", MUTATIONS)
     async def test_mutations_reject_anonymous(
         self,
-        client: AsyncClient,
+        anonymous_client: AsyncClient,
         method: str,
         path: str,
         body,
     ) -> None:
-        response = await client.request(method, path, json=body)
+        response = await anonymous_client.request(method, path, json=body)
         assert response.status_code == 401
 
     @pytest.mark.parametrize("method,path,body", MUTATIONS)
@@ -58,9 +58,12 @@ class TestMaintenanceAuthorization:
         return response.status_code
 
     async def test_maintenance_complete_rejects_anonymous(
-        self, client: AsyncClient
+        self, anonymous_client: AsyncClient
     ) -> None:
-        assert await self._complete(client) == 401
+        response = await anonymous_client.patch(
+            "/api/v1/maintenance/unknown/complete", json={"completed_odometer_km": 99999.0}
+        )
+        assert response.status_code == 401
 
     async def test_maintenance_complete_rejects_viewer(
         self, viewer_client: AsyncClient
@@ -80,8 +83,8 @@ class TestMaintenanceAuthorization:
 
 class TestSettingsAuthorization:
 
-    async def test_settings_rejects_anonymous(self, client: AsyncClient) -> None:
-        response = await client.get("/api/v1/settings")
+    async def test_settings_rejects_anonymous(self, anonymous_client: AsyncClient) -> None:
+        response = await anonymous_client.get("/api/v1/settings")
         assert response.status_code == 401
 
     async def test_settings_rejects_viewer(
@@ -107,7 +110,7 @@ class TestSettingsAuthorization:
         assert data["account"]["role"] == "admin"
 
 
-class TestReadOnlyStaysAnonymous:
+class TestFleetReadAuthorization:
 
     READ_ENDPOINTS = [
         "/api/v1/vehicles",
@@ -119,15 +122,17 @@ class TestReadOnlyStaysAnonymous:
         "/api/v1/maintenance",
         "/api/v1/telemetry?latest=true",
         "/api/v1/vehicle-health",
-        "/api/v1/system/health",
     ]
 
     @pytest.mark.parametrize("path", READ_ENDPOINTS)
-    async def test_read_endpoints_do_not_require_auth(
-        self, client: AsyncClient, path: str
+    async def test_fleet_reads_require_auth(
+        self, anonymous_client: AsyncClient, viewer_client: AsyncClient, path: str
     ) -> None:
-        response = await client.get(path)
-        assert response.status_code == 200
+        assert (await anonymous_client.get(path)).status_code == 401
+        assert (await viewer_client.get(path)).status_code == 200
+
+    async def test_health_remains_public(self, anonymous_client: AsyncClient) -> None:
+        assert (await anonymous_client.get("/api/v1/system/health")).status_code == 200
 
 
 class TestForbiddenIsNeverUnauthorized:

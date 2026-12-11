@@ -11,6 +11,7 @@ from backend.db.models.vehicle_health import VehicleHealth
 from backend.db.models.driver_statistics import DriverStatistics
 from backend.db.models.vehicle_statistics import VehicleStatistics
 from backend.db.models.user import User
+from backend.db.models.company import AccessEvent, Company
 from backend.db.models.auth_session import AuthSession
 from backend.db.models.system_settings import SystemSettings
 from backend.db.models.scenario import SimulationScenario, SimulationRun
@@ -29,6 +30,8 @@ __all__ = [
     "DriverStatistics",
     "VehicleStatistics",
     "User",
+    "Company",
+    "AccessEvent",
     "AuthSession",
     "SystemSettings",
     "SimulationScenario",

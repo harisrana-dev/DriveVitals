@@ -16,6 +16,7 @@ from backend.api.websocket.security import (
     WS_AUTH_REJECT_CODE,
     WS_AUTH_REJECT_REASON,
     authenticate_ws,
+    receive_until_session_ends,
 )
 
 from backend.dashboard.schemas.dashboard_payload import (
@@ -31,7 +32,7 @@ router = APIRouter()
 
 
 snapshot_queue: asyncio.Queue[
-    DashboardSnapshot
+    tuple[str, DashboardSnapshot]
 ] = asyncio.Queue()
 
 
@@ -67,7 +68,7 @@ async def snapshot_worker() -> None:
 
     while True:
 
-        dashboard_snapshot = await (
+        company_id, dashboard_snapshot = await (
             snapshot_queue.get()
         )
 
@@ -81,7 +82,8 @@ async def snapshot_worker() -> None:
             }
 
             await websocket_manager.broadcast(
-                payload
+                payload,
+                company_id,
             )
 
         finally:
@@ -115,7 +117,8 @@ async def dashboard_websocket(
 
     await (
         websocket_manager.connect(
-            websocket
+            websocket,
+            user.company_id,
         )
     )
 
@@ -125,11 +128,12 @@ async def dashboard_websocket(
 
     try:
 
-        while True:
-
-            await websocket.receive_text()
+        await receive_until_session_ends(websocket)
 
     except WebSocketDisconnect:
+        pass
+
+    finally:
 
         websocket_manager.disconnect(
             websocket

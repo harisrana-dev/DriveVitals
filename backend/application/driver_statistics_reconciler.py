@@ -103,7 +103,11 @@ class DriverStatisticsReconciler:
 
         Returns the number of drivers reconciled.
         """
-        async with async_session_factory() as session:
+        session_factory = getattr(
+            persistence, "session_factory", async_session_factory
+        )
+
+        async with session_factory() as session:
             trips = await TripRepository(session).list_completed()
             events = await BehaviourRepository(session).list_by_trip_ids(
                 [trip.trip_id for trip in trips]

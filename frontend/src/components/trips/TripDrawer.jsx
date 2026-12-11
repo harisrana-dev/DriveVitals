@@ -10,6 +10,7 @@ import {
 } from 'recharts';
 import { useTrip } from '../../hooks/useTripsData';
 import { useTripTelemetry } from '../../hooks/useTripTelemetry';
+import { useAuth } from '../../hooks/useAuth';
 import { drawerStackOffset, drawerZIndex, overlayZIndex } from '../../utils/drawerLayout';
 
 const SEVERITY_COLORS = {
@@ -1077,6 +1078,7 @@ function TripInsightSection({ trip, isActive }) {
 }
 
 function Footer({ trip, isAborted, onDelete, onClose }) {
+  const { canOperate } = useAuth();
   const [confirming, setConfirming] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [error, setError] = useState(null);
@@ -1119,7 +1121,7 @@ function Footer({ trip, isAborted, onDelete, onClose }) {
         </div>
       )}
 
-      {isAborted && onDelete && (
+      {canOperate && isAborted && onDelete && (
         confirming ? (
           <div
             style={{

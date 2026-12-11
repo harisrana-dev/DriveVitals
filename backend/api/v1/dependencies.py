@@ -21,6 +21,8 @@ from backend.api.v1.services.vehicle_health_service import (
 )
 from backend.api.v1.services.vehicle_service import VehicleService
 
+from backend.db.company_fleet import company_fleet_session
+from backend.db.models.company import LEGACY_COMPANY_ID
 from backend.db.models.user import User
 from backend.db.repositories import (
     AlertRepository,
@@ -62,60 +64,6 @@ def validate_pagination(limit: int, offset: int) -> tuple[int, int]:
     return limit, offset
 
 
-async def get_vehicle_service(
-    session: AsyncSession = Depends(get_session),
-) -> VehicleService:
-    return VehicleService(VehicleRepository(session))
-
-
-async def get_driver_service(
-    session: AsyncSession = Depends(get_session),
-) -> DriverService:
-    return DriverService(DriverRepository(session))
-
-
-async def get_route_service(
-    session: AsyncSession = Depends(get_session),
-) -> RouteService:
-    return RouteService(RouteRepository(session))
-
-
-async def get_trip_service(
-    session: AsyncSession = Depends(get_session),
-) -> TripService:
-    return TripService(TripRepository(session))
-
-
-async def get_telemetry_service(
-    session: AsyncSession = Depends(get_session),
-) -> TelemetryService:
-    return TelemetryService(TelemetryRepository(session))
-
-
-async def get_vehicle_health_service(
-    session: AsyncSession = Depends(get_session),
-) -> VehicleHealthService:
-    return VehicleHealthService(VehicleHealthRepository(session))
-
-
-async def get_driver_statistics_service(
-    session: AsyncSession = Depends(get_session),
-) -> DriverStatisticsService:
-    return DriverStatisticsService(DriverStatisticsRepository(session))
-
-
-async def get_maintenance_service(
-    session: AsyncSession = Depends(get_session),
-) -> MaintenanceService:
-    return MaintenanceService(MaintenanceRepository(session))
-
-
-async def get_alert_service(
-    session: AsyncSession = Depends(get_session),
-) -> AlertService:
-    return AlertService(AlertRepository(session))
-
-
 async def get_auth_service(
     session: AsyncSession = Depends(get_session),
 ) -> AuthService:
@@ -149,6 +97,7 @@ async def get_current_user(
             detail="INVALID_OR_EXPIRED_TOKEN",
             headers={"WWW-Authenticate": "Bearer"},
         )
+    await session.commit()
     return user
 
 
@@ -189,7 +138,83 @@ def require_role(*roles: str):
 
 
 require_admin = require_role("admin")
-require_operator_or_admin = require_role("operator", "admin")
+require_operator_or_admin = require_role("operator", "sub_admin", "admin")
+require_super_admin = require_role("super_admin")
+require_account_manager = require_role("super_admin", "admin", "sub_admin")
+require_fleet_user = require_role("admin", "sub_admin", "operator", "viewer")
+
+
+async def require_legacy_admin(user: User = Depends(require_admin)) -> User:
+    if user.company_id != LEGACY_COMPANY_ID:
+        raise HTTPException(status_code=403, detail=INSUFFICIENT_PERMISSIONS)
+    return user
+
+
+async def get_fleet_session(
+    user: User = Depends(require_fleet_user),
+    shared_session: AsyncSession = Depends(get_session),
+):
+    if user.company_id == LEGACY_COMPANY_ID:
+        yield shared_session
+        return
+    if user.company_id is None:
+        raise HTTPException(status_code=403, detail=INSUFFICIENT_PERMISSIONS)
+    async with company_fleet_session(user.company_id) as session:
+        yield session
+
+
+async def get_vehicle_service(
+    session: AsyncSession = Depends(get_fleet_session),
+) -> VehicleService:
+    return VehicleService(VehicleRepository(session))
+
+
+async def get_driver_service(
+    session: AsyncSession = Depends(get_fleet_session),
+) -> DriverService:
+    return DriverService(DriverRepository(session))
+
+
+async def get_route_service(
+    session: AsyncSession = Depends(get_fleet_session),
+) -> RouteService:
+    return RouteService(RouteRepository(session))
+
+
+async def get_trip_service(
+    session: AsyncSession = Depends(get_fleet_session),
+) -> TripService:
+    return TripService(TripRepository(session))
+
+
+async def get_telemetry_service(
+    session: AsyncSession = Depends(get_fleet_session),
+) -> TelemetryService:
+    return TelemetryService(TelemetryRepository(session))
+
+
+async def get_vehicle_health_service(
+    session: AsyncSession = Depends(get_fleet_session),
+) -> VehicleHealthService:
+    return VehicleHealthService(VehicleHealthRepository(session))
+
+
+async def get_driver_statistics_service(
+    session: AsyncSession = Depends(get_fleet_session),
+) -> DriverStatisticsService:
+    return DriverStatisticsService(DriverStatisticsRepository(session))
+
+
+async def get_maintenance_service(
+    session: AsyncSession = Depends(get_fleet_session),
+) -> MaintenanceService:
+    return MaintenanceService(MaintenanceRepository(session))
+
+
+async def get_alert_service(
+    session: AsyncSession = Depends(get_fleet_session),
+) -> AlertService:
+    return AlertService(AlertRepository(session))
 
 
 async def get_settings_service(

@@ -1,0 +1,38 @@
+digraph G { rankdir=TB; bgcolor=white; pad=0.4; nodesep=0.4; ranksep=0.7; splines=spline;
+ fontname="Helvetica";
+ node [fontname="Helvetica"]; edge [fontname="Helvetica", fontsize=11, color="#34506b", penwidth=1.6, arrowsize=1.0, labeldistance=2];
+SA [shape=box, peripheries=2, style=filled, fillcolor="#fff4d6", fontname="Helvetica-Bold", fontsize=15, margin="0.25,0.15", label=<Super Admin>];
+CA [shape=box, peripheries=2, style=filled, fillcolor="#fff4d6", fontname="Helvetica-Bold", fontsize=15, margin="0.25,0.15", label=<Company Admin /<BR/>Sub-Admin>];
+OP [shape=box, peripheries=2, style=filled, fillcolor="#fff4d6", fontname="Helvetica-Bold", fontsize=15, margin="0.25,0.15", label=<Operator>];
+VW [shape=box, peripheries=2, style=filled, fillcolor="#fff4d6", fontname="Helvetica-Bold", fontsize=15, margin="0.25,0.15", label=<Viewer /<BR/>Truck Account>];
+D1 [shape=none, margin=0, label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" BGCOLOR="#e8f5e9"><TR><TD SIDES="LTB" BORDER="2"><B>D1</B></TD><TD SIDES="TB" BORDER="2">Accounts, Sessions,<BR/>Audit Events</TD></TR></TABLE>>, fontname="Helvetica", fontsize=14];
+D2 [shape=none, margin=0, label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" BGCOLOR="#e8f5e9"><TR><TD SIDES="LTB" BORDER="2"><B>D2</B></TD><TD SIDES="TB" BORDER="2">Fleet, Scenario,<BR/>Run, Settings</TD></TR></TABLE>>, fontname="Helvetica", fontsize=14];
+D3 [shape=none, margin=0, label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" BGCOLOR="#e8f5e9"><TR><TD SIDES="LTB" BORDER="2"><B>D3</B></TD><TD SIDES="TB" BORDER="2">Telemetry, Trips, Alerts,<BR/>Health, Maintenance</TD></TR></TABLE>>, fontname="Helvetica", fontsize=14];
+P1 [shape=none, margin=0, label=<<TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" STYLE="ROUNDED" BGCOLOR="#eaf2fb"><TR><TD BORDER="0" SIDES="B" ALIGN="CENTER"><B>1.0</B></TD></TR><HR/><TR><TD>Manage Access and<BR/>Authentication</TD></TR></TABLE>>, fontname="Helvetica", fontsize=14];
+P2 [shape=none, margin=0, label=<<TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" STYLE="ROUNDED" BGCOLOR="#eaf2fb"><TR><TD BORDER="0" SIDES="B" ALIGN="CENTER"><B>2.0</B></TD></TR><HR/><TR><TD>Configure Fleet<BR/>and Simulation</TD></TR></TABLE>>, fontname="Helvetica", fontsize=14];
+P3 [shape=none, margin=0, label=<<TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" STYLE="ROUNDED" BGCOLOR="#eaf2fb"><TR><TD BORDER="0" SIDES="B" ALIGN="CENTER"><B>3.0</B></TD></TR><HR/><TR><TD>Generate<BR/>Telemetry</TD></TR></TABLE>>, fontname="Helvetica", fontsize=14];
+P4 [shape=none, margin=0, label=<<TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" STYLE="ROUNDED" BGCOLOR="#eaf2fb"><TR><TD BORDER="0" SIDES="B" ALIGN="CENTER"><B>4.0</B></TD></TR><HR/><TR><TD>Analyse Telemetry<BR/>(rule-based)</TD></TR></TABLE>>, fontname="Helvetica", fontsize=14];
+P5 [shape=none, margin=0, label=<<TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" STYLE="ROUNDED" BGCOLOR="#eaf2fb"><TR><TD BORDER="0" SIDES="B" ALIGN="CENTER"><B>5.0</B></TD></TR><HR/><TR><TD>Store and Retrieve<BR/>Records</TD></TR></TABLE>>, fontname="Helvetica", fontsize=14];
+P6 [shape=none, margin=0, label=<<TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" STYLE="ROUNDED" BGCOLOR="#eaf2fb"><TR><TD BORDER="0" SIDES="B" ALIGN="CENTER"><B>6.0</B></TD></TR><HR/><TR><TD>Deliver Data<BR/>(REST + WebSocket)</TD></TR></TABLE>>, fontname="Helvetica", fontsize=14];
+SA -> P1 [dir=both, label=<→ Credentials; company<BR/>and account requests<BR/>← Platform overview;<BR/>account status>];
+CA -> P1 [label=<Credentials; account<BR/>requests>];
+CA -> P2 [label=<Fleet, scenario and<BR/>settings commands>];
+P6 -> CA [label=<Run status, fleet views,<BR/>live updates>];
+P1 -> D1 [dir=both, label=<→ Account, session and<BR/>audit records<BR/>← Account and<BR/>session records>];
+P1 -> P6 [label=<Identity, role,<BR/>company scope>];
+P2 -> D2 [dir=both, label=<→ Fleet, scenario, run<BR/>and settings records<BR/>← Stored<BR/>configuration>];
+P2 -> P3 [label=<Run command, seed,<BR/>fleet assignments>];
+P2 -> P4 [label=<Analytics<BR/>settings>];
+P3 -> P4 [label=<Telemetry<BR/>samples>];
+P3 -> P5 [label=<Samples and<BR/>trip events>];
+P4 -> P5 [label=<Events, health, scores,<BR/>maintenance, alerts>];
+P4 -> P6 [label=<Live snapshots and<BR/>alert events>];
+P5 -> D3 [dir=both, label=<→ Operational<BR/>records<BR/>← Stored<BR/>records>];
+P5 -> P6 [dir=both, label=<→ Query results<BR/>← Alert, maintenance and<BR/>trip update requests>];
+OP -> P6 [dir=both, label=<→ Credentials; alert, maintenance,<BR/>trip actions<BR/>← Live state, alerts,<BR/>maintenance>];
+VW -> P6 [dir=both, label=<→ Read-only requests<BR/>← Dashboards, trips,<BR/>analytics>];
+{rank=same; SA; CA; OP; VW}
+{rank=same; P1; P2; P6}
+{rank=same; D1; D2; P3; P4}
+{rank=same; P5; D3}
+}

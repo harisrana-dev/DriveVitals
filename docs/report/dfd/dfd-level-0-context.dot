@@ -1,0 +1,15 @@
+digraph G { rankdir=LR; bgcolor=white; pad=0.4; nodesep=0.5; ranksep=1.6; splines=spline;
+ fontname="Helvetica";
+ node [fontname="Helvetica"]; edge [fontname="Helvetica", fontsize=11, color="#34506b", penwidth=1.6, arrowsize=1.0, labeldistance=2];
+P [shape=none, margin=0, label=<<TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" STYLE="ROUNDED" BGCOLOR="#eaf2fb"><TR><TD BORDER="0" SIDES="B" ALIGN="CENTER"><B>0</B></TD></TR><HR/><TR><TD>DriveVitals<BR/>Fleet Digital Twin and<BR/>Monitoring Platform</TD></TR></TABLE>>, fontname="Helvetica", fontsize=14];
+SA [shape=box, peripheries=2, style=filled, fillcolor="#fff4d6", fontname="Helvetica-Bold", fontsize=15, margin="0.25,0.15", label=<Platform<BR/>Super Admin>];
+CA [shape=box, peripheries=2, style=filled, fillcolor="#fff4d6", fontname="Helvetica-Bold", fontsize=15, margin="0.25,0.15", label=<Company Admin /<BR/>Sub-Admin>];
+OP [shape=box, peripheries=2, style=filled, fillcolor="#fff4d6", fontname="Helvetica-Bold", fontsize=15, margin="0.25,0.15", label=<Operator>];
+VW [shape=box, peripheries=2, style=filled, fillcolor="#fff4d6", fontname="Helvetica-Bold", fontsize=15, margin="0.25,0.15", label=<Viewer /<BR/>Truck Account>];
+SA -> P [dir=both, label=<→ Credentials;<BR/>company and account requests<BR/>← Platform overview;<BR/>account status>];
+CA -> P [dir=both, label=<→ Credentials; fleet, scenario,<BR/>settings and account commands<BR/>← Run status, fleet views,<BR/>live updates, alerts>];
+OP -> P [dir=both, label=<→ Credentials; alert, maintenance<BR/>and trip actions<BR/>← Live fleet state, alerts,<BR/>maintenance lists>];
+VW -> P [dir=both, label=<→ Credentials;<BR/>read-only requests<BR/>← Dashboards, trips, analytics,<BR/>assigned-vehicle view>];
+{rank=same; SA; CA}
+{rank=same; OP; VW}
+}

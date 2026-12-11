@@ -1,0 +1,22 @@
+digraph G { rankdir=TB; bgcolor=white; pad=0.4; nodesep=0.35; ranksep=0.55; splines=spline;
+ fontname="Helvetica";
+ node [fontname="Helvetica"]; edge [fontname="Helvetica", fontsize=11, color="#34506b", penwidth=1.6, arrowsize=1.0, labeldistance=2];
+CA [shape=box, peripheries=2, style=filled, fillcolor="#fff4d6", fontname="Helvetica-Bold", fontsize=15, margin="0.25,0.15", label=<Company Admin /<BR/>Sub-Admin>];
+D2 [shape=none, margin=0, label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" BGCOLOR="#e8f5e9"><TR><TD SIDES="LTB" BORDER="2"><B>D2</B></TD><TD SIDES="TB" BORDER="2">Fleet, Scenario,<BR/>Run, Settings</TD></TR></TABLE>>, fontname="Helvetica", fontsize=14];
+A [shape=none, margin=0, label=<<TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" STYLE="ROUNDED" BGCOLOR="#eaf2fb"><TR><TD BORDER="0" SIDES="B" ALIGN="CENTER"><B>2.1</B></TD></TR><HR/><TR><TD>Manage fleet<BR/>fixtures</TD></TR></TABLE>>, fontname="Helvetica", fontsize=14];
+B [shape=none, margin=0, label=<<TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" STYLE="ROUNDED" BGCOLOR="#eaf2fb"><TR><TD BORDER="0" SIDES="B" ALIGN="CENTER"><B>2.2</B></TD></TR><HR/><TR><TD>Define<BR/>scenario</TD></TR></TABLE>>, fontname="Helvetica", fontsize=14];
+C [shape=none, margin=0, label=<<TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" STYLE="ROUNDED" BGCOLOR="#eaf2fb"><TR><TD BORDER="0" SIDES="B" ALIGN="CENTER"><B>2.3</B></TD></TR><HR/><TR><TD>Launch / stop<BR/>run</TD></TR></TABLE>>, fontname="Helvetica", fontsize=14];
+S [shape=none, margin=0, label=<<TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" STYLE="ROUNDED" BGCOLOR="#eaf2fb"><TR><TD BORDER="0" SIDES="B" ALIGN="CENTER"><B>2.4</B></TD></TR><HR/><TR><TD>Manage analytics<BR/>settings</TD></TR></TABLE>>, fontname="Helvetica", fontsize=14];
+P3 [shape=none, margin=0, label=<<TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" STYLE="ROUNDED" BGCOLOR="#eeeeee"><TR><TD BORDER="0" SIDES="B" ALIGN="CENTER"><B>3.0</B></TD></TR><HR/><TR><TD>Generate Telemetry</TD></TR></TABLE>>, fontname="Helvetica", fontsize=14];
+P4 [shape=none, margin=0, label=<<TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" STYLE="ROUNDED" BGCOLOR="#eeeeee"><TR><TD BORDER="0" SIDES="B" ALIGN="CENTER"><B>4.0</B></TD></TR><HR/><TR><TD>Analyse Telemetry</TD></TR></TABLE>>, fontname="Helvetica", fontsize=14];
+CA -> A [label=<Driver, vehicle, route,<BR/>assignment data>];
+CA -> B [label=<Name, seed, speed,<BR/>duration, assignments>];
+CA -> C [dir=both, label=<→ Launch / stop<BR/>command<BR/>← Run status>];
+CA -> S [label=<Setting changes>];
+A -> D2 [label=<Fixtures (409 on duplicate)>];
+B -> D2 [label=<Scenario +<BR/>assignment set>];
+D2 -> C [dir=both, label=<→ Scenario,<BR/>assignments<BR/>← Run record, status>];
+S -> D2 [label=<Validated settings>];
+C -> P3 [label=<Run command,<BR/>seed, fleet>];
+S -> P4 [label=<Analytics thresholds>];
+}

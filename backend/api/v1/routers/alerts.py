@@ -249,7 +249,7 @@ async def acknowledge_alert(
     alert = await service.acknowledge(alert_id)
     if alert is None:
         raise HTTPException(status_code=404, detail="Alert not found")
-    publish_alert_row("alert_acknowledged", alert)
+    publish_alert_row("alert_acknowledged", alert, current_user.company_id)
     return AlertRead.model_validate(alert)
 
 
@@ -271,5 +271,5 @@ async def resolve_alert(
     alert = await service.resolve(alert_id)
     if alert is None:
         raise HTTPException(status_code=404, detail="Alert not found")
-    publish_alert_row("alert_resolved", alert)
+    publish_alert_row("alert_resolved", alert, current_user.company_id)
     return AlertRead.model_validate(alert)

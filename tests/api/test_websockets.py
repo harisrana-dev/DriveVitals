@@ -353,9 +353,11 @@ class _RecordingManager:
 
     def __init__(self):
         self.messages = []
+        self.company_ids = []
 
-    async def broadcast(self, message: dict) -> None:
+    async def broadcast(self, message: dict, company_id: str) -> None:
         self.messages.append(message)
+        self.company_ids.append(company_id)
 
 
 class _StubPersistence:

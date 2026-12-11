@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { X, Check, AlertTriangle } from 'lucide-react';
 import { useMaintenanceVehicle } from '../../hooks/useMaintenance';
 import { useLiveData } from '../../context/useLiveData';
+import { useAuth } from '../../hooks/useAuth';
 import { StatusBadge } from './StatusBadge';
 import { PriorityBadge } from './PriorityBadge';
 import { formatMaintenanceDue } from '../../utils/maintenance';
@@ -327,6 +328,7 @@ function PendingWork({ workItems }) {
 }
 
 function WorkItemRow({ item, completing, onComplete }) {
+  const { canOperate } = useAuth();
   return (
     <div
       style={{
@@ -367,37 +369,39 @@ function WorkItemRow({ item, completing, onComplete }) {
             </div>
           )}
         </div>
-        <button
-          onClick={onComplete}
-          disabled={completing}
-          title="Mark as completed"
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: 4,
-            padding: '6px 10px',
-            borderRadius: 6,
-            border: '1px solid var(--color-accent)',
-            background: 'transparent',
-            color: 'var(--color-accent)',
-            fontSize: 11,
-            fontWeight: 600,
-            cursor: 'pointer',
-            fontFamily: 'inherit',
-            lineHeight: 1,
-            whiteSpace: 'nowrap',
-            transition: 'all 0.12s ease',
-          }}
-          onMouseEnter={(e) => {
-            e.currentTarget.style.background = 'var(--color-accent-subtle)';
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.background = 'transparent';
-          }}
-        >
-          <Check size={12} />
-          {completing ? 'Completing' : 'Complete'}
-        </button>
+        {canOperate && (
+          <button
+            onClick={onComplete}
+            disabled={completing}
+            title="Mark as completed"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 4,
+              padding: '6px 10px',
+              borderRadius: 6,
+              border: '1px solid var(--color-accent)',
+              background: 'transparent',
+              color: 'var(--color-accent)',
+              fontSize: 11,
+              fontWeight: 600,
+              cursor: 'pointer',
+              fontFamily: 'inherit',
+              lineHeight: 1,
+              whiteSpace: 'nowrap',
+              transition: 'all 0.12s ease',
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.background = 'var(--color-accent-subtle)';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.background = 'transparent';
+            }}
+          >
+            <Check size={12} />
+            {completing ? 'Completing' : 'Complete'}
+          </button>
+        )}
       </div>
     </div>
   );

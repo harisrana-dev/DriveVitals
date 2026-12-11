@@ -7,14 +7,12 @@ from backend.api.v1.dependencies import (
 )
 from backend.api.v1.schemas.auth import (
     LoginRequest,
-    SignupRequest,
     UserRead,
     UserWithToken,
 )
 from backend.api.v1.schemas.common import Response
 from backend.api.v1.services.auth_service import (
     AuthService,
-    EmailAlreadyExistsError,
     InvalidCredentialsError,
     UserInactiveError,
 )
@@ -25,52 +23,13 @@ router = APIRouter(prefix="/auth")
 _bearer = HTTPBearer(auto_error=False)
 
 
-def _public_user(user: User) -> UserRead:
-    return UserRead(
-        user_id=user.user_id,
-        email=user.email,
-        full_name=user.full_name,
-        role=user.role,
-    )
-
-
 def _client_ip(request: Request) -> str | None:
     return request.client.host if request.client else None
 
 
-@router.post(
-    "/signup",
-    response_model=Response[UserWithToken],
-    summary="Create a user account",
-    description=(
-        "Register a new operator account. The account becomes immediately "
-        "usable but is not automatically signed in; a login is required to "
-        "obtain a session token."
-    ),
-    tags=["Auth"],
-)
-async def signup(
-    payload: SignupRequest,
-    request: Request,
-    service: AuthService = Depends(get_auth_service),
-) -> Response[UserWithToken]:
-    try:
-        user = await service.signup(
-            email=payload.email,
-            password=payload.password,
-            full_name=payload.full_name,
-        )
-    except EmailAlreadyExistsError:
-        raise HTTPException(
-            status_code=409,
-            detail="EMAIL_EXISTS",
-        )
-    return Response[UserWithToken](
-        data=UserWithToken(
-            token=None,
-            user=_public_user(user),
-        )
-    )
+@router.post("/signup", deprecated=True, tags=["Auth"])
+async def signup() -> None:
+    raise HTTPException(status_code=403, detail="ACCOUNT_PROVISIONING_REQUIRED")
 
 
 @router.post(
@@ -105,7 +64,7 @@ async def login(
     return Response[UserWithToken](
         data=UserWithToken(
             token=token,
-            user=_public_user(user),
+            user=UserRead.model_validate(user),
         )
     )
 
@@ -147,4 +106,4 @@ async def logout(
 async def me(
     current_user: User = Depends(get_current_user),
 ) -> Response[UserRead]:
-    return Response[UserRead](data=_public_user(current_user))
+    return Response[UserRead](data=UserRead.model_validate(current_user))

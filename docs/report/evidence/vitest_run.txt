@@ -1,0 +1,14 @@
+npm notice run drivevitals@0.1.0 npx
+npm notice run 'vitest' run
+12:37:19 AM [vite] warning: `esbuild` option was specified by "vite:react-babel" plugin. This option is deprecated, please use `oxc` instead.
+12:37:19 AM [vite] warning: `optimizeDeps.esbuildOptions` option was specified by "vite:react-babel" plugin. This option is deprecated, please use `optimizeDeps.rolldownOptions` instead.
+Both esbuild and oxc options were set. oxc options will be used and esbuild options will be ignored. The following esbuild options were set: `{ jsx: 'automatic', jsxImportSource: undefined }`
+
+ RUN  v4.1.11 /home/wahad-ahmed/Documents/GitHub/DriveVitals/frontend
+
+
+ Test Files  22 passed (22)
+      Tests  236 passed (236)
+   Start at  00:37:19
+   Duration  2.60s (transform 3.21s, setup 0ms, import 7.73s, tests 1.05s, environment 11ms)
+

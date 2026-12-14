@@ -4,6 +4,7 @@ import { tokenStorage } from "../auth/tokenStorage";
 import { reconnectAll } from "../websocket";
 import {
   canAccessSettings,
+  canOperate,
   hasAnyRole,
   hasRole,
 } from "../utils/identity";
@@ -136,6 +137,7 @@ export function AuthProvider({ children }) {
       isOperator: hasRole(user, "operator"),
       isViewer: hasRole(user, "viewer"),
       canAccessSettings: canAccessSettings(user),
+      canOperate: canOperate(user),
       hasRole: (role) => hasRole(user, role),
       hasAnyRole: (...roles) => hasAnyRole(user, roles),
       login,

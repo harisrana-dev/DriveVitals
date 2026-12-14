@@ -29,6 +29,7 @@ from backend.db.models import (
     Vehicle,
     VehicleHealth,
 )
+from backend.db.models.company import Company, LEGACY_COMPANY_ID
 from backend.db.session import get_session
 
 
@@ -63,6 +64,7 @@ async def _reset_database() -> None:
     async with test_engine.begin() as conn:
         await conn.run_sync(Base.metadata.drop_all)
         await conn.run_sync(Base.metadata.create_all)
+        await conn.execute(Company.__table__.insert().values(company_id=LEGACY_COMPANY_ID, name="Legacy Fleet"))
 
 
 async def _seed() -> dict[str, str]:
@@ -537,7 +539,7 @@ async def ids() -> dict[str, str]:
 
 
 @pytest.fixture
-async def client(ids: dict[str, str]) -> AsyncClient:
+async def anonymous_client(ids: dict[str, str]) -> AsyncClient:
     app = _build_app()
     transport = ASGITransport(app=app)
     async with AsyncClient(transport=transport, base_url="http://test") as c:
@@ -552,11 +554,15 @@ async def session(ids: dict[str, str]):
 
 
 @pytest.fixture
+async def client(ids: dict[str, str]) -> AsyncClient:
+    async with _authed_client(await _create_user_with_session("viewer")) as c:
+        yield c
+
+
+@pytest.fixture
 async def empty_client() -> AsyncClient:
     await _reset_database()
-    app = _build_app()
-    transport = ASGITransport(app=app)
-    async with AsyncClient(transport=transport, base_url="http://test") as c:
+    async with _authed_client(await _create_user_with_session("viewer")) as c:
         yield c
 
 

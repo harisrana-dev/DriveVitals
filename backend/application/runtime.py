@@ -515,6 +515,7 @@ class DriveVitalsRuntime:
         self._initial_fuel_levels: dict[str, float] = {}
 
         self._running = False
+        self._streaming = False
 
         self._simulation_run_id: str = str(uuid.uuid4())
         self._simulation_start_time: datetime | None = None
@@ -667,45 +668,105 @@ class DriveVitalsRuntime:
         self._runtime_store.clear()
 
         for assignment in config.assignments:
-            vehicle = next(
-                v for v in config.vehicles if v.vehicle_id == assignment.vehicle_id
-            )
-            driver = next(
-                d for d in config.drivers if d.driver_id == assignment.driver_id
-            )
-            route = next(
-                r for r in config.routes if r.route_id == assignment.route_id
+            self._add_assignment(
+                config,
+                assignment,
+                self._new_trip(assignment),
             )
 
-            trip = Trip(
-                trip_id=str(uuid.uuid4()),
+    @staticmethod
+    def _new_trip(assignment) -> Trip:
+        return Trip(
+            trip_id=str(uuid.uuid4()),
+            vehicle_id=assignment.vehicle_id,
+            driver_id=assignment.driver_id,
+            route_id=assignment.route_id,
+        )
+
+    def _add_assignment(
+        self,
+        config: FleetConfiguration,
+        assignment,
+        trip: Trip,
+    ):
+        """Register one assignment with analytics and the fleet runner."""
+        vehicle = next(
+            v for v in config.vehicles if v.vehicle_id == assignment.vehicle_id
+        )
+        driver = next(
+            d for d in config.drivers if d.driver_id == assignment.driver_id
+        )
+        route = next(
+            r for r in config.routes if r.route_id == assignment.route_id
+        )
+
+        self._context_store.register(
+            AnalyticsContext(
                 vehicle_id=vehicle.vehicle_id,
                 driver_id=driver.driver_id,
+                trip_id=trip.trip_id,
                 route_id=route.route_id,
+                route_type=route.route_type,
+                speed_limit_kmh=route.speed_limit_kmh,
+                route_name=f"{route.origin} \u2192 {route.destination}",
+                vehicle_make=vehicle.make,
+                vehicle_model=vehicle.model,
+                vehicle_year=vehicle.year,
+                driver_name=driver.name,
             )
+        )
 
-            self._context_store.register(
-                AnalyticsContext(
-                    vehicle_id=vehicle.vehicle_id,
-                    driver_id=driver.driver_id,
+        return self._fleet.add_assignment(
+            assignment=assignment,
+            vehicle=vehicle,
+            driver=driver,
+            route=route,
+            trip=trip,
+        )
+
+    @property
+    def streaming(self) -> bool:
+        """True once ``run()`` has finished setup and is ticking."""
+        return self._streaming
+
+    async def join_fleet(
+        self,
+        config: FleetConfiguration,
+    ) -> None:
+        """Add vehicles to a streaming simulation.
+
+        Trips already in flight are left untouched.
+        """
+        now = datetime.now(timezone.utc)
+        trips = [
+            (assignment, self._new_trip(assignment))
+            for assignment in config.assignments
+        ]
+        persistence = self._persistence_service
+
+        # Rows must exist before the first telemetry sample references them.
+        if persistence is not None:
+            for vehicle in config.vehicles:
+                await persistence.persist_vehicle(vehicle)
+            for driver in config.drivers:
+                await persistence.persist_driver(driver)
+            for route in config.routes:
+                await persistence.persist_route(route)
+            for _, trip in trips:
+                await persistence.create_trip(
                     trip_id=trip.trip_id,
-                    route_id=route.route_id,
-                    route_type=route.route_type,
-                    speed_limit_kmh=route.speed_limit_kmh,
-                    route_name=f"{route.origin} \u2192 {route.destination}",
-                    vehicle_make=vehicle.make,
-                    vehicle_model=vehicle.model,
-                    vehicle_year=vehicle.year,
-                    driver_name=driver.name,
+                    vehicle_id=trip.vehicle_id,
+                    driver_id=trip.driver_id,
+                    route_id=trip.route_id,
+                    start_time=now,
                 )
-            )
 
-            self._fleet.add_assignment(
-                assignment=assignment,
-                vehicle=vehicle,
-                driver=driver,
-                route=route,
-                trip=trip,
+        # No awaits below: the tick loop never sees a half-added vehicle.
+        for assignment, trip in trips:
+            runner = self._add_assignment(config, assignment, trip)
+            runner.start(now=now)
+            self._initial_fuel_levels[runner.vehicle.vehicle_id] = (
+                runner.vehicle.fuel_level_percent
             )
 
     def reset_fleet(
@@ -738,6 +799,7 @@ class DriveVitalsRuntime:
         """
 
         self._running = True
+        self._streaming = False
 
         self._simulation_run_id = str(uuid.uuid4())
         self._simulation_start_time = datetime.now(timezone.utc)
@@ -982,6 +1044,8 @@ class DriveVitalsRuntime:
         latest_samples: dict[str, TelemetrySample] = {}
 
         consecutive_tick_failures = 0
+
+        self._streaming = True
 
         while (
             self._running

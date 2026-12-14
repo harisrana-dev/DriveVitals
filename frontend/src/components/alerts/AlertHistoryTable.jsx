@@ -1,6 +1,7 @@
 import { memo, useRef, useEffect } from 'react';
 import { ArrowUpRight, Check, ChevronsUpDown } from 'lucide-react';
 import { useLiveData } from '../../context/useLiveData';
+import { useAuth } from '../../hooks/useAuth';
 import { severityRank } from '../../services/alertAdapter';
 import { SeverityBadge } from './SeverityBadge';
 import { AlertStatusBadge } from './AlertStatusBadge';
@@ -62,6 +63,7 @@ export const AlertHistoryTable = memo(function AlertHistoryTable({
   onAcknowledgeAllPassive,
   showAcknowledgeAllPassive,
 }) {
+  const { canOperate } = useAuth();
   const list = sortIncidents(incidents, sortBy);
   const scrollRef = useRef(null);
 
@@ -74,7 +76,7 @@ export const AlertHistoryTable = memo(function AlertHistoryTable({
   return (
     <div>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 8, marginBottom: 8 }}>
-        {showAcknowledgeAllPassive && onAcknowledgeAllPassive && (
+        {canOperate && showAcknowledgeAllPassive && onAcknowledgeAllPassive && (
           <button
             onClick={onAcknowledgeAllPassive}
             style={{
@@ -196,6 +198,7 @@ export const AlertHistoryTable = memo(function AlertHistoryTable({
 
 function HistoryRow({ incident, selected, onClick }) {
   const { acknowledgeAlert } = useLiveData();
+  const { canOperate } = useAuth();
   const timeAgo = alertAge(incident.created_at);
   const staleness = alertStaleness(incident);
   const stale = staleness.level === 'stale' || staleness.level === 'hard-stale';
@@ -316,7 +319,7 @@ function HistoryRow({ incident, selected, onClick }) {
       </span>
 
       <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 4 }}>
-        {incident.status === 'active' && !incident.acknowledged && incident.children.length === 1 && (
+        {canOperate && incident.status === 'active' && !incident.acknowledged && incident.children.length === 1 && (
           <button
             onClick={handleQuickAck}
             title="Acknowledge"

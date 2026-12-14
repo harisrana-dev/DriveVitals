@@ -1,4 +1,8 @@
+from fastapi import HTTPException
 from sqlalchemy import select
+from sqlalchemy.exc import IntegrityError
+
+from backend.api.v1.schemas.vehicle import FleetVehicleCreate
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from backend.db.models.trip import Trip
@@ -45,3 +49,15 @@ class VehicleService:
             select(Vehicle).where(Vehicle.vehicle_id == vehicle_id)
         )
         return result.scalar_one_or_none()
+
+
+    async def register(self, payload: FleetVehicleCreate) -> Vehicle:
+        vehicle = Vehicle(**payload.model_dump(), status="active")
+        self._session.add(vehicle)
+        try:
+            await self._session.commit()
+        except IntegrityError as exc:
+            if getattr(exc.orig, "sqlstate", None) == "23505":
+                raise HTTPException(409, "VEHICLE_ALREADY_REGISTERED") from exc
+            raise
+        return vehicle

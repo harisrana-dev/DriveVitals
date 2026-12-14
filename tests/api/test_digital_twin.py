@@ -38,8 +38,8 @@ async def _do(client, method, url, **kwargs):
     return await client.request(method, url, **kwargs)
 
 
-async def test_status_requires_authentication(client):
-    resp = await client.get("/api/v1/digital-twin/status")
+async def test_status_requires_authentication(anonymous_client):
+    resp = await anonymous_client.get("/api/v1/digital-twin/status")
     assert resp.status_code == 401
 
 

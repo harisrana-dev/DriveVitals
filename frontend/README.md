@@ -58,7 +58,7 @@ frontend/src/
 │
 ├── pages/                    # Route targets (see Routing below)
 │   ├── Introductionpage.jsx  # Landing page ("/")
-│   ├── login.jsx, signup.jsx # Static demo UI only — no auth backend exists
+│   ├── login.jsx             # Sign in with a provisioned account
 │   ├── Dashboard.jsx, Fleet.jsx, Trips.jsx, Drivers.jsx, Alerts.jsx,
 │   │   Analytics.jsx, VehicleHealth.jsx, Maintenance.jsx, Settings.jsx
 │   └── LiveTelemetry.jsx, 404page.jsx   # Present but not currently routed
@@ -88,7 +88,10 @@ Defined in `App.jsx`:
 | Path | Page component |
 |------|----------------|
 | `/` | `Introductionpage` (Get Started landing) |
-| `/login`, `/signup` | Static demo UI only — no authentication exists |
+| `/login` | Sign in with a provisioned account |
+| `/platform` | Super-admin company onboarding, account analytics, and access activity |
+| `/team` | Company account and vehicle registration for admins and sub-admins |
+| `/assigned-vehicle` | Vehicle details for a truck account |
 | `/dashboard` | `Dashboard` |
 | `/fleet` | `Fleet` |
 | `/trips` | `Trips` |

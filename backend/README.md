@@ -155,6 +155,33 @@ uvicorn backend.api.main:app --reload
 
 The FastAPI server starts on `http://localhost:8000`; `GET /` returns a status payload.
 
+### Company access
+
+Apply `alembic upgrade head` before starting the upgraded API. Configure
+`BOOTSTRAP_ADMIN_EMAIL`, `BOOTSTRAP_ADMIN_PASSWORD` (at least eight
+characters), and `BOOTSTRAP_ADMIN_NAME` together to provision the first
+super admin. Use a dedicated email address. The migration assigns existing
+accounts to Legacy Fleet and preserves their roles and sessions.
+
+| Role | Access |
+|---|---|
+| Super admin | Creates companies and their first company admins, manages company accounts, and views platform account counts and audit activity. |
+| Company admin | Creates sub-admins, operators, viewers, and truck accounts in their company. Registers company vehicles. |
+| Sub-admin | Creates operators, viewers, and truck accounts in their company. Registers company vehicles. |
+| Operator | Reads and operates on their company's fleet, including alert and maintenance actions. |
+| Viewer | Reads their company's fleet. |
+| Truck account | Reads the single vehicle assigned to that login. |
+
+Account managers can enable or disable the roles they can create. Disabling
+an account revokes its active sessions. Public sign-up is closed.
+
+Company access and audit records live in the shared schema. Each new company
+gets an isolated PostgreSQL schema for fleet data. The application's database
+role needs permission to create schemas when provisioning companies. Future
+fleet table migrations must apply to existing `fleet_<company UUID>` schemas
+as well as the public legacy schema. The shared Digital Twin controller,
+settings, and live streams are available to the Legacy Fleet workspace.
+
 ### Configuration
 
 Environment variables read by `backend/db/session.py`:
@@ -244,7 +271,7 @@ Publishers feed each worker via `asyncio.Queue`; workers drain their queue and c
 
 - **No production deployment**: single process, in-memory runtime state; no horizontal scaling, load balancing, or caching layer.
 - **Simulated data only**: no real OBD-II/CAN hardware; all vehicle data comes from `OBDGenerator`.
-- **No authentication/authorization**: all endpoints (REST and WebSocket) are public; no RBAC or audit logging.
+- Live simulation streams serve the Legacy Fleet workspace. Other companies use their own fleet records through the authenticated REST API.
 - **No machine learning**: all analytics and maintenance estimates are rule-based heuristics.
 - **Single fleet per runtime**: one in-memory fleet; no multi-tenant isolation.
 - **Shared WebSocket broadcast**: messages are delivered to all connected clients; there is no per-client filtering.

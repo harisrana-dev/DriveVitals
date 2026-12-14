@@ -1,0 +1,204 @@
+{
+ "pytest_total": 412,
+ "pytest_passed": 406,
+ "pytest_failed": 6,
+ "vitest_files": 22,
+ "vitest_tests": 236,
+ "layers": {
+  "unit": {
+   "passed": 90,
+   "failed": 0
+  },
+  "integration": {
+   "passed": 50,
+   "failed": 0
+  },
+  "api": {
+   "passed": 266,
+   "failed": 6
+  }
+ },
+ "per_file": {
+  "tests/api/test_alerts.py": [
+   22,
+   0
+  ],
+  "tests/api/test_auth.py": [
+   32,
+   0
+  ],
+  "tests/api/test_authorization.py": [
+   31,
+   0
+  ],
+  "tests/api/test_bootstrap_admin.py": [
+   9,
+   0
+  ],
+  "tests/api/test_company_access.py": [
+   0,
+   1
+  ],
+  "tests/api/test_company_live_fleets.py": [
+   2,
+   0
+  ],
+  "tests/api/test_digital_twin.py": [
+   21,
+   0
+  ],
+  "tests/api/test_driver_statistics.py": [
+   3,
+   0
+  ],
+  "tests/api/test_drivers.py": [
+   5,
+   0
+  ],
+  "tests/api/test_empty.py": [
+   3,
+   0
+  ],
+  "tests/api/test_maintenance.py": [
+   16,
+   0
+  ],
+  "tests/api/test_maintenance_reconciliation.py": [
+   10,
+   0
+  ],
+  "tests/api/test_routes.py": [
+   4,
+   0
+  ],
+  "tests/api/test_settings.py": [
+   24,
+   0
+  ],
+  "tests/api/test_settings_integration.py": [
+   4,
+   0
+  ],
+  "tests/api/test_system.py": [
+   3,
+   0
+  ],
+  "tests/api/test_telemetry.py": [
+   7,
+   0
+  ],
+  "tests/api/test_trip_deletion.py": [
+   13,
+   0
+  ],
+  "tests/api/test_trips.py": [
+   17,
+   0
+  ],
+  "tests/api/test_vehicle_health.py": [
+   6,
+   0
+  ],
+  "tests/api/test_vehicles.py": [
+   8,
+   0
+  ],
+  "tests/api/test_websockets.py": [
+   11,
+   5
+  ],
+  "tests/integration/test_active_trip_invariant.py": [
+   1,
+   0
+  ],
+  "tests/integration/test_alert_concurrency.py": [
+   8,
+   0
+  ],
+  "tests/integration/test_alert_lifecycle.py": [
+   7,
+   0
+  ],
+  "tests/integration/test_fleet_runtime.py": [
+   17,
+   0
+  ],
+  "tests/integration/test_intelligence_consumers.py": [
+   6,
+   0
+  ],
+  "tests/integration/test_intelligence_persistence.py": [
+   2,
+   0
+  ],
+  "tests/integration/test_scenario_assignments.py": [
+   2,
+   0
+  ],
+  "tests/integration/test_simulation_controller.py": [
+   5,
+   0
+  ],
+  "tests/integration/test_stale_trip_abort_persistence.py": [
+   1,
+   0
+  ],
+  "tests/integration/test_telemetry_brake_percent.py": [
+   1,
+   0
+  ],
+  "tests/test_analytics_api.py": [
+   15,
+   0
+  ],
+  "tests/unit/test_active_trip_snapshot.py": [
+   6,
+   0
+  ],
+  "tests/unit/test_analytics_context.py": [
+   20,
+   0
+  ],
+  "tests/unit/test_analytics_engine.py": [
+   11,
+   0
+  ],
+  "tests/unit/test_driver_statistics_engine.py": [
+   4,
+   0
+  ],
+  "tests/unit/test_health_reasons.py": [
+   8,
+   0
+  ],
+  "tests/unit/test_runtime_resilience.py": [
+   5,
+   0
+  ],
+  "tests/unit/test_runtime_stale_trip_abort.py": [
+   5,
+   0
+  ],
+  "tests/unit/test_runtime_state_store.py": [
+   15,
+   0
+  ],
+  "tests/unit/test_runtime_trip_completion.py": [
+   2,
+   0
+  ],
+  "tests/unit/test_safety_scoring.py": [
+   7,
+   0
+  ],
+  "tests/unit/test_trip_snapshot_contract.py": [
+   5,
+   0
+  ],
+  "tests/unit/test_vehicle_runner_peak_speed.py": [
+   2,
+   0
+  ]
+ },
+ "duration": "9 min 03 s (542.9 s) incl. four 60-second timeouts"
+}

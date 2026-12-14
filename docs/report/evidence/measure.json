@@ -1,0 +1,29 @@
+{
+ "vehicles": {
+  "n": 300,
+  "p50": 10.6,
+  "p95": 16.1,
+  "max": 564.0
+ },
+ "trips": {
+  "n": 300,
+  "p50": 55.9,
+  "p95": 537.3,
+  "max": 779.2
+ },
+ "analytics_fleet": null,
+ "ws_dashboard_interval_s": {
+  "messages": 25,
+  "mean": 0.13,
+  "p95": 0.95,
+  "max": 0.98
+ },
+ "runs": {
+  "running": true,
+  "scenario_id": "037bd0be-62f7-48b9-a179-c7c79e52ba33",
+  "scenario_name": "Evidence run 2 (seed 777, 20x)",
+  "run_id": "26c234d6-ddf8-4006-a0bb-b679f92907f4",
+  "started_at": "2026-12-11T20:03:15.658705Z",
+  "vehicles": 6
+ }
+}

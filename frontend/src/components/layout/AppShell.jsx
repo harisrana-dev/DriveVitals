@@ -9,6 +9,8 @@ import { VehicleDrawer } from '../fleet/VehicleDrawer';
 import { MaintenanceDrawer } from '../maintenance/MaintenanceDrawer';
 import { useVehicleDrawer } from '../../context/useVehicleDrawer';
 import { useLiveData } from '../../context/useLiveData';
+import { useAuth } from '../../hooks/useAuth';
+import { hasLegacyLiveAccess } from '../../utils/identity';
 import { useNow } from '../../hooks/useNow';
 import { deriveConnectionState } from '../../utils/dashboard';
 
@@ -19,6 +21,7 @@ function AppShellInner() {
     openMaintenance,
   } = useVehicleDrawer();
   const { connectionStatus: rawConnectionStatus, lastUpdate, syncing, sync } = useLiveData();
+  const { user } = useAuth();
   const now = useNow(5000);
   const connectionStatus = deriveConnectionState(rawConnectionStatus, lastUpdate, now);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
@@ -68,7 +71,7 @@ function AppShellInner() {
 
       <div id="dv-app-shell" className="main-content" style={{ flex: 1, minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
         <TopBar onMenuClick={handleMobileMenu} />
-        {(connectionStatus === 'offline' || connectionStatus === 'stale') && (
+        {hasLegacyLiveAccess(user) && (connectionStatus === 'offline' || connectionStatus === 'stale') && (
           <div
             className="fade-in"
             style={{

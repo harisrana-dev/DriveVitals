@@ -4,6 +4,8 @@ from collections.abc import Sequence
 from datetime import datetime
 from typing import Callable
 
+from sqlalchemy.ext.asyncio import AsyncSession
+
 from backend.analytics.driver_statistics.models.driver_statistics import (
     DriverStatistics,
 )
@@ -41,7 +43,13 @@ logger = logging.getLogger(__name__)
 
 
 class PersistenceService:
-    def __init__(self) -> None:
+    def __init__(
+        self,
+        session_factory: Callable[[], AsyncSession] | None = None,
+    ) -> None:
+        # Where this instance reads and writes. Defaults to the shared
+        # schema; a company simulator passes a factory bound to its own.
+        self.session_factory = session_factory or async_session_factory
         self._alert_event_callback: Callable[[dict], None] | None = None
         # Serializes every alert-table write so that at most one alert
         # transaction is active in the process at a time. The runtime fans
@@ -149,7 +157,7 @@ class PersistenceService:
 
     async def persist_vehicle(self, vehicle: DomainVehicle) -> None:
         try:
-            async with async_session_factory() as session:
+            async with self.session_factory() as session:
                 repo = VehicleRepository(session)
                 await repo.upsert(
                     vehicle_id=vehicle.vehicle_id,
@@ -164,7 +172,7 @@ class PersistenceService:
 
     async def persist_driver(self, driver: DomainDriver) -> None:
         try:
-            async with async_session_factory() as session:
+            async with self.session_factory() as session:
                 repo = DriverRepository(session)
                 parts = driver.name.strip().split(" ", 1)
                 first_name = parts[0] if parts else driver.name
@@ -181,7 +189,7 @@ class PersistenceService:
 
     async def persist_route(self, route: DomainRoute) -> None:
         try:
-            async with async_session_factory() as session:
+            async with self.session_factory() as session:
                 repo = RouteRepository(session)
                 await repo.upsert(
                     route_id=route.route_id,
@@ -203,7 +211,7 @@ class PersistenceService:
         route_id: str,
         start_time: datetime,
     ) -> None:
-        async with async_session_factory() as session:
+        async with self.session_factory() as session:
             repo = TripRepository(session)
             existing = await repo.get_by_id(trip_id)
             if existing is not None:
@@ -232,7 +240,7 @@ class PersistenceService:
         trip_score: float | None = None,
     ) -> None:
         try:
-            async with async_session_factory() as session:
+            async with self.session_factory() as session:
                 repo = TripRepository(session)
                 await repo.complete(
                     trip_id=trip_id,
@@ -258,7 +266,7 @@ class PersistenceService:
         set.
         """
         try:
-            async with async_session_factory() as session:
+            async with self.session_factory() as session:
                 repo = TripRepository(session)
                 count = await repo.abort_stale(end_time=end_time)
                 await session.commit()
@@ -275,7 +283,7 @@ class PersistenceService:
 
     async def persist_telemetry(self, sample: TelemetrySample) -> None:
         try:
-            async with async_session_factory() as session:
+            async with self.session_factory() as session:
                 repo = TelemetryRepository(session)
                 await repo.insert(
                     trip_id=sample.trip_id,
@@ -304,7 +312,7 @@ class PersistenceService:
         try:
             if not snapshot.completed_events:
                 return
-            async with async_session_factory() as session:
+            async with self.session_factory() as session:
                 repo = BehaviourRepository(session)
                 for event in snapshot.completed_events:
                     await repo.insert(
@@ -332,7 +340,7 @@ class PersistenceService:
         health_snapshot: HealthSnapshot,
     ) -> None:
         try:
-            async with async_session_factory() as session:
+            async with self.session_factory() as session:
                 repo = VehicleHealthRepository(session)
                 await repo.upsert(
                     vehicle_id=health_snapshot.vehicle_id,
@@ -362,7 +370,7 @@ class PersistenceService:
         statistics: DriverStatistics,
     ) -> None:
         try:
-            async with async_session_factory() as session:
+            async with self.session_factory() as session:
                 repo = DriverStatisticsRepository(session)
                 await repo.upsert(
                     driver_id=statistics.driver_id,
@@ -397,7 +405,7 @@ class PersistenceService:
         try:
             if not records:
                 return
-            async with async_session_factory() as session:
+            async with self.session_factory() as session:
                 repo = MaintenanceRepository(session)
                 for record in records:
                     await repo.upsert(
@@ -436,7 +444,7 @@ class PersistenceService:
         duplicate pending projections per (vehicle_id, maintenance_type).
         """
         try:
-            async with async_session_factory() as session:
+            async with self.session_factory() as session:
                 repo = MaintenanceRepository(session)
                 result = await repo.reconcile_duplicates()
                 await session.commit()
@@ -462,7 +470,7 @@ class PersistenceService:
             if not alerts:
                 return
             async with self._alert_write_lock:
-                async with async_session_factory() as session:
+                async with self.session_factory() as session:
                     repo = AlertRepository(session)
                     for alert in alerts:
                         row = await repo.upsert(
@@ -520,7 +528,7 @@ class PersistenceService:
         """
         try:
             async with self._alert_write_lock:
-                async with async_session_factory() as session:
+                async with self.session_factory() as session:
                     repo = AlertRepository(session)
                     resolved_count, resolved_alerts = await repo.resolve_stale(
                         vehicle_id=vehicle_id,
@@ -588,7 +596,7 @@ class PersistenceService:
         """
         try:
             async with self._alert_write_lock:
-                async with async_session_factory() as session:
+                async with self.session_factory() as session:
                     repo = AlertRepository(session)
                     resolved_count, resolved_alerts = await repo.resolve_stale_trip_alerts(
                         stale_after_seconds=stale_after_seconds,

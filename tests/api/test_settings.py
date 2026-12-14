@@ -21,8 +21,8 @@ from httpx import AsyncClient
 
 class TestSettingsAuthorization:
 
-    async def test_get_settings_rejects_anonymous(self, client: AsyncClient) -> None:
-        response = await client.get("/api/v1/settings")
+    async def test_get_settings_rejects_anonymous(self, anonymous_client: AsyncClient) -> None:
+        response = await anonymous_client.get("/api/v1/settings")
         assert response.status_code == 401
 
     async def test_get_settings_rejects_viewer(self, viewer_client: AsyncClient) -> None:
@@ -37,8 +37,8 @@ class TestSettingsAuthorization:
         response = await admin_client.get("/api/v1/settings")
         assert response.status_code == 200
 
-    async def test_patch_settings_rejects_anonymous(self, client: AsyncClient) -> None:
-        response = await client.patch(
+    async def test_patch_settings_rejects_anonymous(self, anonymous_client: AsyncClient) -> None:
+        response = await anonymous_client.patch(
             "/api/v1/settings/analytics",
             json={"vehicle_health": {"window_size": 30}},
         )

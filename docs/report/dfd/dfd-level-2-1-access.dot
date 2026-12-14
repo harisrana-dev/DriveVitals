@@ -1,0 +1,24 @@
+digraph G { rankdir=TB; bgcolor=white; pad=0.4; nodesep=0.35; ranksep=0.55; splines=spline;
+ fontname="Helvetica";
+ node [fontname="Helvetica"]; edge [fontname="Helvetica", fontsize=11, color="#34506b", penwidth=1.6, arrowsize=1.0, labeldistance=2];
+U [shape=box, peripheries=2, style=filled, fillcolor="#fff4d6", fontname="Helvetica-Bold", fontsize=15, margin="0.25,0.15", label=<Super Admin / Company<BR/>Admin / Sub-Admin>];
+V [shape=box, peripheries=2, style=filled, fillcolor="#fff4d6", fontname="Helvetica-Bold", fontsize=15, margin="0.25,0.15", label=<Any user<BR/>(login, logout)>];
+P6 [shape=none, margin=0, label=<<TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" STYLE="ROUNDED" BGCOLOR="#eeeeee"><TR><TD BORDER="0" SIDES="B" ALIGN="CENTER"><B>6.0</B></TD></TR><HR/><TR><TD>Deliver Data</TD></TR></TABLE>>, fontname="Helvetica", fontsize=14];
+D1 [shape=none, margin=0, label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" BGCOLOR="#e8f5e9"><TR><TD SIDES="LTB" BORDER="2"><B>D1</B></TD><TD SIDES="TB" BORDER="2">Accounts, Sessions,<BR/>Audit Events</TD></TR></TABLE>>, fontname="Helvetica", fontsize=14];
+A [shape=none, margin=0, label=<<TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" STYLE="ROUNDED" BGCOLOR="#eaf2fb"><TR><TD BORDER="0" SIDES="B" ALIGN="CENTER"><B>1.1</B></TD></TR><HR/><TR><TD>Validate<BR/>credentials</TD></TR></TABLE>>, fontname="Helvetica", fontsize=14];
+B [shape=none, margin=0, label=<<TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" STYLE="ROUNDED" BGCOLOR="#eaf2fb"><TR><TD BORDER="0" SIDES="B" ALIGN="CENTER"><B>1.2</B></TD></TR><HR/><TR><TD>Issue session<BR/>token</TD></TR></TABLE>>, fontname="Helvetica", fontsize=14];
+C [shape=none, margin=0, label=<<TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" STYLE="ROUNDED" BGCOLOR="#eaf2fb"><TR><TD BORDER="0" SIDES="B" ALIGN="CENTER"><B>1.3</B></TD></TR><HR/><TR><TD>Revoke<BR/>session</TD></TR></TABLE>>, fontname="Helvetica", fontsize=14];
+R [shape=none, margin=0, label=<<TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" STYLE="ROUNDED" BGCOLOR="#eaf2fb"><TR><TD BORDER="0" SIDES="B" ALIGN="CENTER"><B>1.4</B></TD></TR><HR/><TR><TD>Authorise request<BR/>(role, company scope)</TD></TR></TABLE>>, fontname="Helvetica", fontsize=14];
+M [shape=none, margin=0, label=<<TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="7" STYLE="ROUNDED" BGCOLOR="#eaf2fb"><TR><TD BORDER="0" SIDES="B" ALIGN="CENTER"><B>1.5</B></TD></TR><HR/><TR><TD>Manage companies<BR/>and accounts</TD></TR></TABLE>>, fontname="Helvetica", fontsize=14];
+V -> A [label=<Email, password>];
+A -> D1 [dir=both, label=<→ Account lookup<BR/>← Password hash,<BR/>active flag>];
+A -> B [label=<Verified user>];
+B -> D1 [label=<Token hash, expiry>];
+B -> V [label=<Bearer token>];
+V -> C [label=<Logout request>];
+C -> D1 [label=<revoked_at>];
+P6 -> R [dir=both, label=<→ Token + request<BR/>← Identity, role,<BR/>company>];
+D1 -> R [label=<Session, role,<BR/>company>];
+U -> M [dir=both, label=<→ Company and account<BR/>requests<BR/>← Overview, account<BR/>status>];
+M -> D1 [label=<Accounts, audit events>];
+}

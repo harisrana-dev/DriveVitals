@@ -6,6 +6,7 @@ import {
   isOperator,
   isViewer,
   canAccessSettings,
+  canOperate,
   getInitials,
   getRoleLabel,
 } from './identity';
@@ -85,7 +86,8 @@ describe('isViewer', () => {
 
 describe('canAccessSettings', () => {
   it('returns true only for admin users', () => {
-    expect(canAccessSettings({ role: 'admin' })).toBe(true);
+    expect(canAccessSettings({ role: 'admin', company_id: '00000000-0000-0000-0000-000000000001' })).toBe(true);
+    expect(canAccessSettings({ role: 'admin', company_id: 'another-company' })).toBe(false);
   });
 
   it('returns false for operator users', () => {
@@ -98,6 +100,21 @@ describe('canAccessSettings', () => {
 
   it('returns false for null user', () => {
     expect(canAccessSettings(null)).toBe(false);
+  });
+});
+
+describe('canOperate', () => {
+  it('allows the roles the API lets change fleet data', () => {
+    for (const role of ['admin', 'sub_admin', 'operator']) {
+      expect(canOperate({ role })).toBe(true);
+    }
+  });
+
+  it('denies read-only, truck, platform and missing users', () => {
+    for (const role of ['viewer', 'truck', 'super_admin']) {
+      expect(canOperate({ role })).toBe(false);
+    }
+    expect(canOperate(null)).toBe(false);
   });
 });
 

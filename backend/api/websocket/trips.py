@@ -29,6 +29,7 @@ from backend.api.websocket.security import (
     WS_AUTH_REJECT_CODE,
     WS_AUTH_REJECT_REASON,
     authenticate_ws,
+    receive_until_session_ends,
 )
 
 from backend.db.session import (
@@ -44,7 +45,7 @@ router = APIRouter()
 
 
 trips_queue: asyncio.Queue[
-    TripsSnapshot
+    tuple[str, TripsSnapshot]
 ] = asyncio.Queue()
 
 
@@ -76,7 +77,7 @@ def _serialize(
 
 async def trips_worker() -> None:
     while True:
-        trips_snapshot = await (
+        company_id, trips_snapshot = await (
             trips_queue.get()
         )
         try:
@@ -87,7 +88,8 @@ async def trips_worker() -> None:
                 ),
             }
             await websocket_manager.broadcast(
-                payload
+                payload,
+                company_id,
             )
         finally:
             trips_queue.task_done()
@@ -120,16 +122,18 @@ async def trips_websocket(
 
     await (
         websocket_manager.connect(
-            websocket
+            websocket,
+            user.company_id,
         )
     )
     print(
         "Trips WebSocket connected"
     )
     try:
-        while True:
-            await websocket.receive_text()
+        await receive_until_session_ends(websocket)
     except WebSocketDisconnect:
+        pass
+    finally:
         websocket_manager.disconnect(
             websocket
         )

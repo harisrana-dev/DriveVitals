@@ -3,6 +3,7 @@ import { Trash2 } from 'lucide-react';
 import { useTripsFilters } from '../hooks/useTripsFilters';
 import { useTripDrawer } from '../context/useTripDrawer';
 import { useLiveData } from '../context/useLiveData';
+import { useAuth } from '../hooks/useAuth';
 import { TripsKpis } from '../components/trips/TripsKpis';
 import { TripsFilters } from '../components/trips/TripsFilters';
 import { TripsTable } from '../components/trips/TripsTable';
@@ -238,6 +239,7 @@ export function TripsPage() {
   } = useTripsFilters();
 
   const { selectedTrip, openDrawer, closeDrawer } = useTripDrawer();
+  const { canOperate } = useAuth();
   const { tripsConnectionState } = useLiveData();
 
   const handleTripClick = useCallback((trip) => {
@@ -367,7 +369,7 @@ export function TripsPage() {
           subtitle="Completed and aborted trips with full analytics"
           count={historyCount}
           actions={
-            abortedCount > 0 && (
+            canOperate && abortedCount > 0 && (
               <DeleteAllAbortedButton
                 count={abortedCount}
                 onConfirm={handleDeleteAllAborted}

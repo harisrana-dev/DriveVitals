@@ -2,6 +2,7 @@ import logging
 from datetime import datetime, timezone
 
 from sqlalchemy.ext.asyncio import AsyncSession
+from starlette.concurrency import run_in_threadpool
 
 from backend.api.security import (
     PasswordHasher,
@@ -18,10 +19,6 @@ from backend.db.repositories.user_repository import UserRepository
 logger = logging.getLogger(__name__)
 
 MAX_USER_AGENT_LENGTH = 255
-
-
-class EmailAlreadyExistsError(Exception):
-    pass
 
 
 class InvalidCredentialsError(Exception):
@@ -47,27 +44,6 @@ class AuthService:
     def _normalize_email(email: str) -> str:
         return email.strip().lower()
 
-    async def signup(
-        self,
-        email: str,
-        password: str,
-        full_name: str,
-    ) -> User:
-        normalized = self._normalize_email(email)
-        existing = await self._repository.find_by_email(normalized)
-        if existing is not None:
-            raise EmailAlreadyExistsError()
-
-        password_hash = self._password_hasher.hash(password)
-        user = await self._repository.create(
-            email=normalized,
-            password_hash=password_hash,
-            full_name=full_name,
-            role="operator",
-        )
-        await self._repository._session.commit()
-        return user
-
     async def login(
         self,
         email: str,
@@ -82,7 +58,7 @@ class AuthService:
 
         session_repo = self._session_repository
         try:
-            valid = self._password_hasher.verify(password, user.password_hash)
+            valid = await run_in_threadpool(self._password_hasher.verify, password, user.password_hash)
         except Exception:
             logger.warning(
                 "Unreadable password hash for user %s", user.user_id
@@ -90,7 +66,10 @@ class AuthService:
             raise InvalidCredentialsError()
         if not valid:
             raise InvalidCredentialsError()
-        if not user.is_active:
+        # Serialize session creation with account deactivation. Refresh the
+        # already-loaded identity before checking its status under the lock.
+        user = await self._repository.find_by_email(normalized, lock=True)
+        if user is None or not user.is_active:
             raise UserInactiveError()
 
         now = datetime.now(timezone.utc)

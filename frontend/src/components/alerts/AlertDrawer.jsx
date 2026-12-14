@@ -1,5 +1,6 @@
 import { X, Check, CheckCircle2, ExternalLink, Wrench } from 'lucide-react';
 import { useLiveData } from '../../context/useLiveData';
+import { useAuth } from '../../hooks/useAuth';
 import { SeverityBadge } from './SeverityBadge';
 import { AlertStatusBadge } from './AlertStatusBadge';
 import { alertAge, severityColor, alertStaleness, EVENT_COUNT_ORDER } from '../../utils/alerts';
@@ -416,6 +417,7 @@ function RelatedAlerts({ incident }) {
 
 function ChildAlertRow({ child }) {
   const { acknowledgeAlert, resolveAlert } = useLiveData();
+  const { canOperate } = useAuth();
   const timeAgo = alertAge(child.created_at);
   const isActive = child.status === 'active';
 
@@ -454,7 +456,7 @@ function ChildAlertRow({ child }) {
         </div>
       </div>
       <div style={{ display: 'flex', gap: 4, flexShrink: 0 }}>
-        {isActive && !child.acknowledged && (
+        {canOperate && isActive && !child.acknowledged && (
           <ActionBtn
             label="Acknowledge"
             icon={<Check size={12} />}
@@ -462,7 +464,7 @@ function ChildAlertRow({ child }) {
             primary
           />
         )}
-        {isActive && (
+        {canOperate && isActive && (
           <ActionBtn
             label="Resolve"
             icon={<CheckCircle2 size={12} />}
@@ -594,6 +596,7 @@ function Section({ title, children }) {
 
 function Footer({ incident, onClose }) {
   const { acknowledgeAlert, resolveAlert } = useLiveData();
+  const { canOperate } = useAuth();
   const single = incident.children.length === 1 ? incident.children[0] : null;
   const isActive = single ? single.status === 'active' : false;
 
@@ -606,7 +609,7 @@ function Footer({ incident, onClose }) {
         gap: 8,
       }}
     >
-      {single && isActive && !single.acknowledged && (
+      {canOperate && single && isActive && !single.acknowledged && (
         <button
           onClick={() => acknowledgeAlert(single.alert_id)}
           style={footerBtnPrimary}
@@ -617,7 +620,7 @@ function Footer({ incident, onClose }) {
           Acknowledge
         </button>
       )}
-      {single && isActive && (
+      {canOperate && single && isActive && (
         <button
           onClick={() => resolveAlert(single.alert_id)}
           style={footerBtnGhost}
@@ -634,7 +637,7 @@ function Footer({ incident, onClose }) {
           Resolve
         </button>
       )}
-      {!single && (
+      {canOperate && !single && (
         <span style={{ fontSize: 11, color: 'var(--color-text-muted)', padding: '8px 4px', flex: 1 }}>
           This incident groups {incident.groupCount} alerts — acknowledge or resolve each in Related Alerts.
         </span>

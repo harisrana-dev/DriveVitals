@@ -22,6 +22,7 @@ import {
 
 const navItems = [
   { to: '/dashboard', label: 'Dashboard', icon: <LayoutDashboard size={18} strokeWidth={1.8} />, section: 'overview' },
+  { to: '/team', label: 'Team Access', icon: <Users size={18} strokeWidth={1.8} />, section: 'overview', managerOnly: true },
   { to: '/fleet', label: 'Fleet', icon: <Truck size={18} strokeWidth={1.8} />, section: 'operations' },
   { to: '/trips', label: 'Trips', icon: <MapPin size={18} strokeWidth={1.8} />, section: 'operations' },
   { to: '/drivers', label: 'Drivers', icon: <Users size={18} strokeWidth={1.8} />, section: 'intelligence' },
@@ -40,7 +41,8 @@ const sectionLabels = {
 
 function SidebarContent({ collapsed, onToggle }) {
   const location = useLocation();
-  const { canAccessSettings } = useAuth();
+  const { canAccessSettings, user } = useAuth();
+  const managesAccounts = ['admin', 'sub_admin'].includes(user?.role);
   const sections = ['overview', 'operations', 'intelligence', 'care'];
 
   return (
@@ -97,7 +99,7 @@ function SidebarContent({ collapsed, onToggle }) {
               </div>
             )}
             {navItems
-              .filter((item) => item.section === section)
+              .filter((item) => item.section === section && (!item.managerOnly || managesAccounts))
               .map((item) => {
                 const isActive = location.pathname === item.to;
                 return (
